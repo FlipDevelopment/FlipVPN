@@ -6,6 +6,16 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 EMAIL = "notifications.ru.com@gmail.com"
 LEGAL = {"privacy.html", "terms.html", "delete-data.html", "index.html", "download.html"}
+SLIDES = [
+    ("top", "Главная"),
+    ("features", "Возможности"),
+    ("offline", "Без серверов"),
+    ("devices", "Устройства"),
+    ("screens", "Скриншоты"),
+    ("how", "Как работает"),
+    ("pricing", "Цены"),
+    ("download", "Скачать"),
+]
 
 PAGES = {
     "privacy.html": {
@@ -232,10 +242,24 @@ def check_landing() -> list[str]:
         problems.append(f"{name}: animations must be forced regardless of reduced-motion preference")
     if "body.reduced" in (BASE / "landing.css").read_text(encoding="utf-8"):
         problems.append(f"{name}: reduced-motion CSS branch must be removed")
+    if "window.location.hash" not in js or "window.scrollTo(0, 0)" not in js:
+        problems.append(f"{name}: external hash links must select the landing slide")
     if "FlipVPN" not in text:
         problems.append(f"{name}: product name is missing")
     if "Keenetic" in text:
         problems.append(f"{name}: Keenetic is not publicly offered")
+    nav_match = re.search(r'<nav class="site-nav"[^>]*>(.*?)</nav>', text, re.S)
+    if not nav_match:
+        problems.append(f"{name}: landing navigation is missing")
+    else:
+        nav = nav_match.group(1)
+        nav_labels = re.findall(r'<a[^>]*>([^<]+)</a>', nav)
+        expected_nav = [label for _, label in SLIDES] + ["Все загрузки"]
+        if nav_labels != expected_nav:
+            problems.append(f"{name}: landing navigation order is wrong: {nav_labels}")
+        for anchor, label in SLIDES:
+            if f'href="#{anchor}"' not in nav:
+                problems.append(f"{name}: landing navigation is missing {label} -> #{anchor}")
     return problems
 
 
@@ -278,15 +302,8 @@ def check_download() -> list[str]:
     for marker in ('id="install"', 'class="page"', 'id="theme-light"', "Скачать APK", "Скачать DMG"):
         if marker not in text:
             problems.append(f"{name}: missing marker {marker}")
-    nav_links = {
-        "index.html#features": "Возможности",
-        "index.html#devices": "Устройства",
-        "index.html#screens": "Скриншоты",
-        "index.html#pricing": "Цены",
-        "index.html#how": "Как работает",
-        "index.html#download": "Скачать",
-        "download.html": "Все загрузки",
-    }
+    nav_links = {f"index.html#{anchor}": label for anchor, label in SLIDES}
+    nav_links["download.html"] = "Все загрузки"
     nav_match = re.search(r'<nav class="nav-links"[^>]*>(.*?)</nav>', text, re.S)
     if not nav_match:
         problems.append(f"{name}: header navigation is missing")

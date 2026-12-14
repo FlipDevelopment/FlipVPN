@@ -12,7 +12,9 @@ clickable device/screen states, mouse-follow sway and direct APK/DMG download li
 and use a deliberate wheel threshold so a tiny gesture does not flip the deck. The 3D device glides with a small
 swing and tilt instead of a full turn. Landing animation is forced: it runs regardless of the system reduced-motion
 preference. The landing and `download.html`
-share the same top navigation. Keenetic is not currently offered on the public site. The legal pages and the
+share the same top navigation in slide order, and an incoming hash link selects the matching slide instead of
+letting the browser scroll the deck. The annual plan recommendation badge sits above its title inside the card.
+Keenetic is not currently offered on the public site. The legal pages and the
 standalone download page share the app-token theme and Inter typography; both retain their CSS-only switches, while the
 standalone page follows the OS light preference when the dark radio is selected. `check.py` verifies all five pages,
 including the landing's local runtime dependencies, direct downloads and legal/support links.

@@ -60,7 +60,16 @@ const SLIDE_COOLDOWN_MS = 1300;
 const SLIDE_LOCK_MS = 1100;
 const WHEEL_THRESHOLD = 48;
 
-let index = 0;
+function slideIndexForHash() {
+  const target = window.location.hash.slice(1);
+  if (!target) return null;
+  const found = slides.findIndex((slide) => slide.id === target);
+  return found === -1 ? null : found;
+}
+
+const initialSlide = slideIndexForHash();
+
+let index = initialSlide ?? 0;
 let locked = false;
 let wheelAccumulator = 0;
 let wheelDirection = 0;
@@ -149,6 +158,13 @@ function bindNavigation() {
       goTo(parseInt(element.dataset.slide, 10));
       element.blur();
     });
+  });
+
+  window.addEventListener('hashchange', () => {
+    const target = slideIndexForHash();
+    if (target === null) return;
+    window.scrollTo(0, 0);
+    goTo(target);
   });
 
   window.addEventListener(
@@ -429,7 +445,17 @@ function createRenderer(canvas) {
 }
 
 bindNavigation();
+if (initialSlide !== null) {
+  track.style.transition = 'none';
+  track.style.transform = `translateY(calc(var(--slide-h) * -${index}))`;
+}
 applySlideState();
+window.scrollTo(0, 0);
+if (initialSlide !== null) {
+  window.requestAnimationFrame(() => {
+    track.style.transition = '';
+  });
+}
 
 const canvas = document.getElementById('scene');
 const renderer = createRenderer(canvas);

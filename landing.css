@@ -537,9 +537,9 @@ h2 { font-size: clamp(28px, 3.1vw, 44px); line-height: 1.1; margin-bottom: 14px;
 .price-card p { margin-top: auto; padding-top: 20px; color: var(--on-surface-variant); font-size: 13px; }
 .price-card-featured { border: 2px solid var(--primary); background: #241E45; }
 body.light-theme .price-card-featured { background: #E2DDFF; }
-.price-card-featured h3 { margin-top: 12px; }
+.price-card-featured h3 { margin-top: 0; }
 .price-card-featured strong { color: var(--on-primary-container); }
-.price-badge { position: absolute; top: 16px; right: 16px; padding: 3px 7px; border: 1px solid var(--outline); border-radius: 6px; background: transparent; color: var(--on-primary-container); font-size: 9px; font-weight: 600; letter-spacing: .02em; }
+.price-badge { display: inline-flex; align-self: flex-start; padding: 3px 7px; border: 1px solid var(--outline); border-radius: 6px; background: transparent; color: var(--on-primary-container); font-size: 9px; font-weight: 600; letter-spacing: .02em; }
 
 .dcard {
   display: grid;
@@ -619,6 +619,20 @@ body.light-theme .price-card-featured { background: #E2DDFF; }
   border-top: 1px solid var(--outline-variant);
 }
 
+@media (min-width: 901px) and (max-width: 1200px) {
+  .site-nav { gap: 10px; font-size: 13px; }
+  .badge { display: none; }
+}
+
+@media (min-width: 901px) {
+  .price-card { padding-top: 58px; }
+  .price-badge { position: absolute; top: 18px; left: 20px; max-width: calc(100% - 40px); white-space: normal; }
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .price-card { padding-top: 82px; }
+}
+
 @media (max-width: 900px) {
   .slide { align-items: stretch; }
   .slide-inner {
@@ -661,8 +675,8 @@ body.light-theme .price-card-featured { background: #E2DDFF; }
   .price-card strong { font-size: 26px; text-align: right; }
   .price-card > span { margin: 0; font-size: 11px; }
   .price-card p { grid-column: 1 / -1; margin: 0; padding-top: 4px; font-size: 11px; }
-  .price-badge { top: 10px; right: 10px; padding: 2px 5px; font-size: 8px; }
-  #pricing .price-card-featured h3 { margin-top: 8px; }
+  .price-badge { grid-column: 1 / -1; justify-self: start; padding: 2px 5px; font-size: 8px; }
+  #pricing .price-card-featured h3 { margin-top: 0; }
   #pricing .slide-text { overflow-y: auto; max-height: 100%; }
   #pricing .section-intro { margin-bottom: 8px; font-size: 13px; }
   #pricing .chip { margin-bottom: 6px; }
