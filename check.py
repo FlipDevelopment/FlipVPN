@@ -241,7 +241,7 @@ def check_landing() -> list[str]:
             problems.append(f"{name}: missing runtime dependency: {path}")
     js = (BASE / "landing.js").read_text(encoding="utf-8")
     for source in re.findall(r"src: '([^']+)'", js) + re.findall(r"'(assets/screen-[^']+\.png)'", js):
-        if not (BASE / source).is_file():
+        if not (BASE / source.split("?", 1)[0]).is_file():
             problems.append(f"{name}: missing JS image: {source}")
     if "prefers-color-scheme: light" not in js or "localStorage" not in js:
         problems.append(f"{name}: theme must follow system and persist explicit choice")
