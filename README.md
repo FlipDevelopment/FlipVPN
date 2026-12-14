@@ -1,0 +1,138 @@
+# Privacy policy page for Google Play
+
+The folder is the whole public site: a landing page `index.html` that presents the client and contains the download
+section `#download`, the privacy policy `privacy.html`, `terms.html` (terms of use), `delete-data.html` (how to request
+deletion), the `assets/` folder and the `downloads/` folder for the binaries. `download.html` remains a standalone mirror
+of the same download cards for a direct URL and installation instructions; the landing also links to it.
+The legal pages are English first, Russian second; the landing and the download page are Russian. No external
+resources and no cookies. The landing is the owner-approved Three.js slide deck: `index.html`, `landing.css`,
+`landing.js`, self-hosted `vendor/` and Figma-rendered screens in `assets/`. It follows the OS theme until the visitor
+explicitly chooses dark/light, and both themes use matching screenshots. It has seven slides, device morphing,
+clickable device/screen states, mouse-follow sway and direct APK/DMG download links. Keenetic is not currently offered on the public site. The legal pages and the
+standalone download page share the app-token theme and Inter typography; both retain their CSS-only switches, while the
+standalone page follows the OS light preference when the dark radio is selected. `check.py` verifies all five pages,
+including the landing's local runtime dependencies, direct downloads and legal/support links.
+
+The previous scrolling landing is retained as `archive/classic-landing.html`; it is not the public entry point.
+The experimental folder `landing-3d/` is retained for reference only. Production edits belong in `index.html`,
+`landing.css`, `landing.js` and the root-level `assets/`/`vendor/`, not in that sandbox.
+
+The no-JavaScript landing expands all slides and shows static app images. Without WebGL the same static fallbacks
+remain available. Reduced-motion keeps slide navigation and state changes while suppressing decorative movement.
+
+Each legal page has the same pure-CSS language switch in the top-right corner: two radio inputs, two labels and
+`:checked` rules. The landing and the download page have no language switch.
+The legal pages use no JavaScript; the default is English, and a printed page keeps the language that is open.
+The header title, version line and operator line follow the same switch, so the Russian view has no English
+leftovers.
+
+## What Google Play requires
+
+- An active public URL starting with `https://` and a valid SSL certificate.
+- Reachable worldwide, without geoblocking or login.
+- A normal web page, not a PDF and not a download.
+- About this app, describing what it collects, why, and to which categories of third parties.
+
+The privacy page meets all four; the terms and deletion pages follow the same rules. The remaining steps are hosting, the store listing link, and the in-app row.
+
+## Hosting
+
+Upload the whole folder into **one directory** so that the relative links and `assets/` keep working. For example,
+`/var/www/legal/` gives:
+
+- landing: `https://<host>/legal/` (served from `index.html`);
+- download: `https://<host>/legal/download.html`;
+- privacy policy: `https://<host>/legal/privacy.html`;
+- terms of use: `https://<host>/legal/terms.html`;
+- delete your data: `https://<host>/legal/delete-data.html`.
+
+Examples:
+
+- own server with nginx: put the folder at `/var/www/legal/` and publish the directory;
+- a static host (Cloudflare Pages, GitHub Pages, Netlify): upload this folder as is, keep `index.html` as the entry point;
+- any hosting that serves a static file over HTTPS.
+
+Current hosting (owner, 2026-11-27): the repository `FlipDevelopment/FlipVPN` on GitHub Pages:
+
+- landing: `https://flipdevelopment.github.io/FlipVPN/`
+- download: `https://flipdevelopment.github.io/FlipVPN/download.html`
+- privacy policy: `https://flipdevelopment.github.io/FlipVPN/privacy.html`
+- terms of use: `https://flipdevelopment.github.io/FlipVPN/terms.html`
+- delete your data: `https://flipdevelopment.github.io/FlipVPN/delete-data.html`
+
+The repository must stay **public** and Pages must stay enabled, or all five URLs stop working. The `downloads/`
+folder is empty until the owner uploads `flipvpn-android.apk` and `FlipVPN-macOS.dmg`; the Keenetic IPK is not currently linked. See
+`downloads/README.md`. Use the privacy URL in
+the Play Console listing and the same URL in the app build property; use the deletion URL in Data safety.
+
+### nginx
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name example.org;
+    ssl_certificate /etc/letsencrypt/live/example.org/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example.org/privkey.pem;
+    root /var/www/legal;
+    index index.html;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+```
+
+Issue the certificate with `certbot --nginx -d example.org` and make sure renewal is enabled.
+
+## After hosting
+
+1. Open the URL in a browser without signing in anywhere. It must show the page, not a download.
+2. Check the certificate: `curl -sSI https://<host>/<path> | head` must answer `200` and the browser must show a
+   valid certificate.
+3. Ask someone on another network (or use an online "check from another country" service) to open it.
+4. Google Play Console → the app → **Store listing** → **Privacy policy**: paste the URL.
+5. Google Play Console → **App content** → **Data safety**: answer the questionnaire consistently with the policy,
+   and use the `delete-data.html` URL as the data-deletion web link. The app requests **no Google advertising ID**
+   (`androidApp/src/main/AndroidManifest.xml` removes `com.google.android.gms.permission.AD_ID`), so the advertising-ID
+   declaration is "No"; Yandex Mobile Ads still processes device identifiers, ad interactions and diagnostics.
+   The policy's sections 3 and 5 map to the questionnaire as follows:
+
+| Policy section | Data safety answer |
+|---|---|
+| 3.1 installation account, device model, app version | App info and performance / Device or other IDs: collected, for app functionality and fraud prevention |
+| 3.2 optional sign-in (VK, Telegram, MAX, e-mail) | Personal info (e-mail address, name, user IDs): collected, optional, for account management |
+| 3.3 push token | Device or other IDs: collected, for app functionality |
+| 3.4 crash reports and counters | App info and performance (crash logs, diagnostics): collected |
+| 3.5 Yandex Mobile Ads | Device or other IDs and app activity: collected and shared with the ad provider; the Google advertising ID is not used |
+| 3.6 VPN traffic | Not collected: traffic content and browsing history are not collected |
+| 3.7 installed apps | Not collected: processed on the device only |
+| 6 retention and 9 deletion | Data is encrypted in transit; users can request deletion by e-mail and through `delete-data.html` |
+
+The Data safety answers and the policy must not contradict each other. If the app changes, update both.
+
+## In-app link
+
+The app shows «О приложении» → «Политика конфиденциальности» only when the build carries a real URL:
+
+```bash
+./gradlew :androidApp:assembleProdRelease \
+  -Pflipvpn.ownCaRoots=certificates/vpn-ca-roots.pem \
+  -Pflipvpn.privacyPolicyUrl=https://flipdevelopment.github.io/FlipVPN/privacy.html \
+  -Pflipvpn.termsUrl=https://flipdevelopment.github.io/FlipVPN/terms.html \
+  -Pflipvpn.deleteDataUrl=https://flipdevelopment.github.io/FlipVPN/delete-data.html
+```
+
+A production release without `flipvpn.privacyPolicyUrl`, or with `example.com`, `localhost`, `127.0.0.1`
+or `.invalid`, fails at configuration time. Without the property a development build hides the row, so no
+build ever opens a dead link.
+
+## Important
+
+`https://flipvpn.app/privacy` belongs to a different product with the same name (AdMob, spins, invitations,
+Turkish interface, contact `darnellmcgunni@gmail.com`). It is not this app's policy and must never be used
+for this listing.
+
+## Verifying the page
+
+```bash
+python3 flipvpn/store-assets/privacy-policy/check.py
+```
