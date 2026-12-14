@@ -68,6 +68,7 @@ function slideIndexForHash() {
 }
 
 const initialSlide = slideIndexForHash();
+window.history.scrollRestoration = 'manual';
 
 let index = initialSlide ?? 0;
 let locked = false;
@@ -451,11 +452,23 @@ if (initialSlide !== null) {
 }
 applySlideState();
 window.scrollTo(0, 0);
-if (initialSlide !== null) {
-  window.requestAnimationFrame(() => {
-    track.style.transition = '';
-  });
-}
+window.requestAnimationFrame(() => {
+  window.scrollTo(0, 0);
+  if (initialSlide !== null) track.style.transition = '';
+});
+window.addEventListener('scroll', () => {
+  if (window.scrollY !== 0) window.scrollTo(0, 0);
+}, { passive: true });
+window.addEventListener('pageshow', () => {
+  window.scrollTo(0, 0);
+  const target = slideIndexForHash();
+  if (target !== null && target !== index) goTo(target);
+});
+window.addEventListener('load', () => {
+  window.scrollTo(0, 0);
+  const target = slideIndexForHash();
+  if (target !== null && target !== index) goTo(target);
+});
 
 const canvas = document.getElementById('scene');
 const renderer = createRenderer(canvas);

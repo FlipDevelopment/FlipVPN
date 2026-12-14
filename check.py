@@ -196,7 +196,14 @@ def check_landing() -> list[str]:
     if external:
         problems.append(f"{name}: external links are not allowed: {external}")
     allowed = LEGAL | set(DOWNLOAD["files"]) | {"https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn"}
-    unexpected = sorted({h for h in hrefs if not h.startswith(("mailto:", "#")) and h not in allowed and h not in {"assets/icon-512.png", "landing.css"} and not any(h.startswith(link + "#") for link in LANDING["links"])})
+    local_assets = {"assets/icon-512.png", "landing.css"}
+    unexpected = sorted({
+        h for h in hrefs
+        if not h.startswith(("mailto:", "#"))
+        and h not in allowed
+        and h.split("?", 1)[0] not in local_assets
+        and not any(h.startswith(link + "#") for link in LANDING["links"])
+    })
     if unexpected:
         problems.append(f"{name}: unexpected href values: {unexpected}")
     for link in LANDING["links"]:
@@ -211,7 +218,7 @@ def check_landing() -> list[str]:
         if source.startswith(("http://", "https://", "data:")):
             problems.append(f"{name}: external image is not allowed: {source}")
             continue
-        asset = BASE / source
+        asset = BASE / source.split("?", 1)[0]
         if not asset.is_file():
             problems.append(f"{name}: missing image: {source}")
         elif asset.stat().st_size == 0:
@@ -222,7 +229,7 @@ def check_landing() -> list[str]:
 
     required = [
         'id="features"', 'id="screens"', 'id="how"', 'id="download"', 'id="devices"', 'id="offline"',
-        'id="scene"', 'id="theme-toggle"', 'src="landing.js"', 'href="landing.css"',
+        'id="scene"', 'id="theme-toggle"', 'src="landing.js', 'href="landing.css',
         'class="platform-chips"', 'class="store-row"', 'class="legal-block"',
         'script-src \'self\'', "notifications.ru.com@gmail.com",
     ]
@@ -244,6 +251,10 @@ def check_landing() -> list[str]:
         problems.append(f"{name}: reduced-motion CSS branch must be removed")
     if "window.location.hash" not in js or "window.scrollTo(0, 0)" not in js:
         problems.append(f"{name}: external hash links must select the landing slide")
+    if "scrollRestoration" not in js or "window.addEventListener('scroll'" not in js:
+        problems.append(f"{name}: the landing must keep the document at the top")
+    if 'src="landing.js?v=' not in text or 'href="landing.css?v=' not in text:
+        problems.append(f"{name}: landing assets need a cache-busting version")
     if "FlipVPN" not in text:
         problems.append(f"{name}: product name is missing")
     if "Keenetic" in text:
