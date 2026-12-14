@@ -733,7 +733,7 @@ if (renderer) {
   let desiredScreen = 'on';
   const screenAnim = { from: 'on', to: 'on', t: 1 };
   const fits = { phone: 1, tablet: 1, tv: 1 };
-  const pose = { from: null, to: null, t: 1, spin: 0, arc: 0, roll: 0, depth: 0, cross: 0 };
+  const pose = { from: null, to: null, t: 1, swing: 0, tilt: 0, arc: 0, roll: 0, depth: 0, cross: 0 };
   const current = { x: 0, y: 0, rotX: 0, rotY: 0, rotZ: 0, scale: 1 };
   const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, hover: 0, targetHover: 0 };
   const cycle = { mode: null, timer: 0, step: 0, manual: false };
@@ -904,10 +904,12 @@ if (renderer) {
     const target = targetPose(space);
     const side = target.x >= 0 ? 1 : -1;
     const first = previous === null || previous === undefined;
+    const crossing = side !== lastSide;
     pose.from = first ? { ...target } : { x: current.x, y: current.y, rotX: current.rotX, rotY: current.rotY, rotZ: current.rotZ };
     pose.to = target;
     pose.t = first || reduceMotion ? 1 : 0;
-    pose.spin = !first && !reduceMotion && side !== lastSide ? side * Math.PI * 2 : 0;
+    pose.swing = first || reduceMotion ? 0 : side * (crossing ? 0.38 : 0.16);
+    pose.tilt = first || reduceMotion ? 0 : crossing ? 0.12 : 0.06;
     pose.arc = first || reduceMotion ? 0 : 0.85;
     pose.roll = first || reduceMotion ? 0 : -side * 0.22;
     pose.depth = first || reduceMotion ? 0 : 1.1;
@@ -946,7 +948,8 @@ if (renderer) {
     pose.to = targetPose(space);
     pose.from = { ...pose.to };
     pose.t = 1;
-    pose.spin = 0;
+    pose.swing = 0;
+    pose.tilt = 0;
     pose.arc = 0;
     pose.roll = 0;
     pose.depth = 0;
@@ -1046,8 +1049,8 @@ if (renderer) {
     const swayY = Math.sin(elapsed * 0.62) * 0.1;
     const swayX = Math.sin(elapsed * 0.48 + 0.6) * 0.045;
     const swayZ = Math.sin(elapsed * 0.55 + 1.1) * 0.055;
-    const rotationY = current.rotY + pose.spin * poseEase + swayY * idle + pointer.x * 1.1 * pointer.hover;
-    const rotationX = current.rotX + swayX * idle + pointer.y * 0.12 * pointer.hover;
+    const rotationY = current.rotY + pose.swing * bump + swayY * idle + pointer.x * 1.1 * pointer.hover;
+    const rotationX = current.rotX + pose.tilt * bump + swayX * idle + pointer.y * 0.12 * pointer.hover;
     device.position.set(current.x + pointer.x * 0.22 * pointer.hover * idle, current.y + Math.sin(elapsed * 0.8) * 0.085 * idle - pointer.y * 0.08 * pointer.hover * idle, pose.depth * travel);
     device.rotation.set(rotationX, rotationY, current.rotZ + pose.roll * bump + swayZ * idle + pointer.x * 0.16 * pointer.hover * idle + mouseSway * 0.055 * idle);
     device.scale.setScalar(current.scale * (1 - 0.22 * bump * idle));
