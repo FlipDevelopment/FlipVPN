@@ -3,7 +3,7 @@
 The folder is the whole public site: a landing page `index.html` that presents the client and contains the download
 section `#download`, the privacy policy `privacy.html`, `terms.html` (terms of use), `delete-data.html` (how to request
 deletion), the `assets/` folder and the `downloads/` folder for the binaries. The download experience is the
-`#download` slide of the landing; `download.html` is only a redirect to that slide for old links.
+`#download` slide of the landing, a uniform 2x2 grid of four platform cards (Android APK, macOS DMG, active Google Play, inactive iPhone/iPad App Store); `download.html` is only a redirect to that slide for old links.
 The legal pages are English first, Russian second; the landing is Russian. No external
 resources and no cookies. The landing is the owner-approved Three.js slide deck: `index.html`, `landing.css`,
 `landing.js`, self-hosted `vendor/` and Figma-rendered screens in `assets/`. It follows the OS theme until the visitor

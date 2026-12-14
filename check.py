@@ -228,10 +228,10 @@ def check_landing() -> list[str]:
     required = [
         'id="features"', 'id="screens"', 'id="how"', 'id="download"', 'id="devices"', 'id="offline"',
         'id="scene"', 'id="theme-toggle"', 'src="landing.js', 'href="landing.css',
-        'class="platform-chips"', 'class="store-row"', 'class="legal-block"',
+        'class="platform-chips"', 'class="legal-block"',
         'script-src \'self\'', "notifications.ru.com@gmail.com",
         'https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn',
-        'iPhone и iPad · App Store', 'скоро в App Store', 'Как установить:',
+        'iPhone и iPad · App Store', 'Скоро в App Store', 'Как установить:',
     ]
     for marker in required:
         if marker not in text:
@@ -269,7 +269,7 @@ def check_landing() -> list[str]:
     else:
         nav = nav_match.group(1)
         nav_labels = re.findall(r'<a[^>]*>([^<]+)</a>', nav)
-        expected_nav = [label for _, label in SLIDES] + ["Все загрузки"]
+        expected_nav = [label for _, label in SLIDES]
         if nav_labels != expected_nav:
             problems.append(f"{name}: landing navigation order is wrong: {nav_labels}")
         for anchor, label in SLIDES:

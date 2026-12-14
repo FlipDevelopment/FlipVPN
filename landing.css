@@ -131,15 +131,6 @@ ul, ol { list-style: none; }
 
 .site-nav a:hover { color: var(--on-surface); }
 
-.nav-classic {
-  border: 1px solid var(--outline);
-  border-radius: 999px;
-  padding: 7px 15px;
-  color: var(--on-surface);
-}
-
-.nav-classic:hover { border-color: var(--primary); }
-
 .theme-toggle {
   width: 36px;
   height: 36px;
@@ -512,21 +503,13 @@ h2 { font-size: clamp(28px, 3.1vw, 44px); line-height: 1.1; margin-bottom: 14px;
 
 .step p { font-size: 13.5px; color: var(--on-surface-variant); }
 
-.download-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.download-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
 .platform-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .platform-chips span { border: 1px solid var(--outline-variant); border-radius: 999px; padding: 7px 12px; color: var(--on-surface-variant); background: var(--surface-container); font-size: 12.5px; }
-.store-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
-.store-row > span, .store-row > .store-link { display: grid; gap: 3px; padding: 11px 14px; border: 1px dashed var(--outline); border-radius: var(--radius-md); }
-.store-row b { font-size: 14px; font-weight: 600; }
-.store-row small { display: block; color: var(--on-surface-variant); font-size: 12px; }
-.store-row > .store-link { border-style: solid; border-color: var(--primary); background: var(--tint-primary); }
-.store-row > .store-link small { color: var(--on-primary-container); }
-.store-row > .store-link:hover { background: var(--tint-primary-strong); }
 
 .legal-block { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--outline-variant); }
 .legal-block h3 { font-size: 15px; margin-bottom: 4px; }
-.legal-block p { font-size: 12.5px; color: var(--on-surface-variant); }
 .footnote a { color: var(--on-primary-container); }
 
 .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -541,8 +524,14 @@ body.light-theme .price-card-featured { background: #E2DDFF; }
 
 .dcard {
   display: grid;
-  gap: 4px;
-  padding: 18px;
+  grid-template-columns: 38px minmax(0, 1fr);
+  grid-template-areas:
+    "icon body"
+    "icon action";
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: start;
+  padding: 14px 16px;
   background: var(--surface-container);
   border: 1px solid var(--outline-variant);
   border-radius: var(--radius-lg);
@@ -551,11 +540,40 @@ body.light-theme .price-card-featured { background: #E2DDFF; }
 
 .dcard:hover { border-color: var(--primary); background: var(--surface-container-high); }
 
-.dcard b { font-size: 16px; font-weight: 600; }
+.dcard-icon {
+  grid-area: icon;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--on-primary-container);
+  background: var(--tint-primary);
+}
 
-.dcard small { font-size: 12.5px; color: var(--on-surface-variant); }
+.dcard-icon svg { width: 20px; height: 20px; }
 
-.dcard span { margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--on-primary-container); }
+.dcard-body { grid-area: body; min-width: 0; }
+
+.dcard b { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; }
+
+.dcard small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--on-surface-variant); }
+
+.dcard-action { grid-area: action; margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--on-primary-container); }
+
+.dcard-primary { border-color: var(--primary); background: var(--tint-primary); }
+
+.dcard-primary:hover { background: var(--tint-primary-strong); }
+
+.dcard-primary .dcard-icon { background: var(--primary); color: var(--on-primary); }
+
+.dcard-disabled { border-style: dashed; border-color: var(--outline); background: transparent; }
+
+.dcard-disabled:hover { border-color: var(--outline); background: transparent; }
+
+.dcard-disabled .dcard-icon { color: var(--on-surface-variant); background: rgba(138, 143, 163, 0.12); }
+
+.dcard-disabled .dcard-action { color: var(--on-surface-variant); }
 
 .footnote { margin-top: 16px; font-size: 13px; color: var(--inactive); }
 
@@ -634,7 +652,7 @@ body.light-theme .price-card-featured { background: #E2DDFF; }
   .slide.is-flipped .slide-device-space { order: -1; }
   .slide-device-space { order: -1; }
   .slide-text { max-width: none; align-self: start; overflow-y: auto; }
-  .site-nav a:not(.nav-classic) { display: none; }
+  .site-nav a { display: none; }
   h1 { font-size: clamp(28px, 7.2vw, 40px); }
   h2 { font-size: clamp(24px, 6.2vw, 34px); }
   .lead { margin-bottom: 18px; }
@@ -657,7 +675,7 @@ body.light-theme .price-card-featured { background: #E2DDFF; }
   .step { grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; }
   .step-num { font-size: 20px; }
   .step p { font-size: 12.5px; }
-  .download-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .download-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .pricing-grid { grid-template-columns: 1fr; gap: 9px; }
   .price-card { min-height: 0; padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; }
   .price-card h3 { margin: 0; font-size: 14px; }
@@ -672,18 +690,19 @@ body.light-theme .price-card-featured { background: #E2DDFF; }
   #pricing .price-card { padding: 10px 14px; }
   #pricing .price-card h3 { font-size: 13px; }
   #pricing .price-card strong { font-size: 23px; }
-  .dcard { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 12px 14px; }
+  .dcard { grid-template-columns: 26px minmax(0, 1fr); grid-template-areas: "icon body" "action action"; column-gap: 10px; padding: 10px 12px; }
+  .dcard-icon { width: 26px; height: 26px; border-radius: 8px; }
+  .dcard-icon svg { width: 15px; height: 15px; }
+  .dcard b { font-size: 14px; }
   .dcard small { display: none; }
-  .dcard span { margin: 0; }
+  .dcard-action { margin-top: 2px; font-size: 11.5px; }
   .legal { margin-top: 10px; padding-top: 8px; gap: 6px 16px; font-size: 12px; }
   .copyright { display: none; }
   .footnote { margin-top: 8px; font-size: 12px; }
   #download .slide-text { max-height: 100%; overflow-y: auto; padding-right: 4px; }
-  #download .section-intro, #download .legal-block p { display: none; }
+  #download .section-intro { display: none; }
   #download .legal-block { margin-top: 8px; padding-top: 8px; }
   #download .legal-block h3 { margin-bottom: 0; }
-  #download .store-row { margin-top: 8px; }
-  #download .store-row > span, #download .store-row > .store-link { padding: 8px 10px; }
   .deck-hud { bottom: 14px; }
   .scroll-hint { display: none; }
 }
