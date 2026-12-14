@@ -228,6 +228,10 @@ def check_landing() -> list[str]:
             problems.append(f"{name}: missing JS image: {source}")
     if "prefers-color-scheme: light" not in js or "localStorage" not in js:
         problems.append(f"{name}: theme must follow system and persist explicit choice")
+    if "prefers-reduced-motion" in js or "reduceMotion" in js:
+        problems.append(f"{name}: animations must be forced regardless of reduced-motion preference")
+    if "body.reduced" in (BASE / "landing.css").read_text(encoding="utf-8"):
+        problems.append(f"{name}: reduced-motion CSS branch must be removed")
     if "FlipVPN" not in text:
         problems.append(f"{name}: product name is missing")
     if "Keenetic" in text:

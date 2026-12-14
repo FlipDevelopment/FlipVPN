@@ -10,7 +10,8 @@ resources and no cookies. The landing is the owner-approved Three.js slide deck:
 explicitly chooses dark/light, and both themes use matching screenshots. It has eight slides, device morphing,
 clickable device/screen states, mouse-follow sway and direct APK/DMG download links. Slide transitions ease the track
 and use a deliberate wheel threshold so a tiny gesture does not flip the deck. The 3D device glides with a small
-swing and tilt instead of a full turn; `prefers-reduced-motion` snaps the pose without flight. The landing and `download.html`
+swing and tilt instead of a full turn. Landing animation is forced: it runs regardless of the system reduced-motion
+preference. The landing and `download.html`
 share the same top navigation. Keenetic is not currently offered on the public site. The legal pages and the
 standalone download page share the app-token theme and Inter typography; both retain their CSS-only switches, while the
 standalone page follows the OS light preference when the dark radio is selected. `check.py` verifies all five pages,

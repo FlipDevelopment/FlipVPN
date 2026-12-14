@@ -1,7 +1,5 @@
 import * as THREE from './vendor/three.module.min.js';
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 const COLOR_PRIMARY = 0x7c5cff;
 const COLOR_CYAN = 0x45d0ff;
 const COLOR_MUTED = 0x8a8fa3;
@@ -61,8 +59,6 @@ const slideCount = slides.length;
 const SLIDE_COOLDOWN_MS = 1300;
 const SLIDE_LOCK_MS = 1100;
 const WHEEL_THRESHOLD = 48;
-
-if (reduceMotion) document.body.classList.add('reduced');
 
 let index = 0;
 let locked = false;
@@ -132,7 +128,7 @@ function goTo(next) {
   index = clamped;
   wheelAccumulator = 0;
   wheelDirection = 0;
-  wheelCooldownUntil = performance.now() + (reduceMotion ? 160 : SLIDE_COOLDOWN_MS);
+  wheelCooldownUntil = performance.now() + SLIDE_COOLDOWN_MS;
   track.style.transform = `translateY(calc(var(--slide-h) * -${index}))`;
   locked = true;
   window.setTimeout(() => {
@@ -141,7 +137,7 @@ function goTo(next) {
       slide.style.visibility = i === index ? 'visible' : '';
       slide.style.zIndex = '';
     });
-  }, reduceMotion ? 60 : SLIDE_LOCK_MS);
+  }, SLIDE_LOCK_MS);
   applySlideState();
   slideListeners.forEach((listener) => listener(index, previous));
 }
@@ -907,13 +903,13 @@ if (renderer) {
     const crossing = side !== lastSide;
     pose.from = first ? { ...target } : { x: current.x, y: current.y, rotX: current.rotX, rotY: current.rotY, rotZ: current.rotZ };
     pose.to = target;
-    pose.t = first || reduceMotion ? 1 : 0;
-    pose.swing = first || reduceMotion ? 0 : side * (crossing ? 0.38 : 0.16);
-    pose.tilt = first || reduceMotion ? 0 : crossing ? 0.12 : 0.06;
-    pose.arc = first || reduceMotion ? 0 : 0.85;
-    pose.roll = first || reduceMotion ? 0 : -side * 0.22;
-    pose.depth = first || reduceMotion ? 0 : 1.1;
-    pose.cross = first || reduceMotion ? 0 : Math.min(1.25, Math.abs(target.x - pose.from.x) * 0.4);
+    pose.t = first ? 1 : 0;
+    pose.swing = first ? 0 : side * (crossing ? 0.38 : 0.16);
+    pose.tilt = first ? 0 : crossing ? 0.12 : 0.06;
+    pose.arc = first ? 0 : 0.85;
+    pose.roll = first ? 0 : -side * 0.22;
+    pose.depth = first ? 0 : 1.1;
+    pose.cross = first ? 0 : Math.min(1.25, Math.abs(target.x - pose.from.x) * 0.4);
     lastSide = side;
     if (!first) boost = 1;
     cycle.mode = slide.dataset.cycle || null;
@@ -929,8 +925,8 @@ if (renderer) {
       heroAnimation.cycle = -1;
       drawHeroScreen(true);
     }
-    setType(slide.dataset.type || 'phone', first || reduceMotion);
-    setScreen(slide.dataset.screen || 'on', first || reduceMotion);
+    setType(slide.dataset.type || 'phone', first);
+    setScreen(slide.dataset.screen || 'on', first);
     if (first) {
       current.scale = fits[targetType];
     }
@@ -1017,7 +1013,7 @@ if (renderer) {
     if (screenKey !== screenAnim.to && screenAnim.t >= 1 && textures[screenKey] && textures[screenKey].image) {
       screenAnim.from = screenAnim.to;
       screenAnim.to = screenKey;
-      screenAnim.t = reduceMotion ? 1 : 0;
+      screenAnim.t = 0;
     }
     if (screenAnim.t < 1) screenAnim.t = Math.min(1, screenAnim.t + delta / SCREEN_SECONDS);
     updateHero(delta);
@@ -1036,24 +1032,23 @@ if (renderer) {
     TYPE_NAMES.forEach((name) => {
       scaleTarget += weights[name] * fits[name];
     });
-    current.scale += (scaleTarget - current.scale) * (reduceMotion ? 1 : 1 - Math.exp(-delta * 7));
+    current.scale += (scaleTarget - current.scale) * (1 - Math.exp(-delta * 7));
 
     const follow = 1 - Math.exp(-delta * 5);
     pointer.x += (pointer.targetX - pointer.x) * follow;
     pointer.y += (pointer.targetY - pointer.y) * follow;
     pointer.hover += (pointer.targetHover - pointer.hover) * (1 - Math.exp(-delta * 2.5));
 
-    const idle = reduceMotion ? 0 : 1;
     mouseSwayTarget *= Math.exp(-delta * 2.5);
     mouseSway += (mouseSwayTarget - mouseSway) * (1 - Math.exp(-delta * 8));
     const swayY = Math.sin(elapsed * 0.62) * 0.1;
     const swayX = Math.sin(elapsed * 0.48 + 0.6) * 0.045;
     const swayZ = Math.sin(elapsed * 0.55 + 1.1) * 0.055;
-    const rotationY = current.rotY + pose.swing * bump + swayY * idle + pointer.x * 1.1 * pointer.hover;
-    const rotationX = current.rotX + pose.tilt * bump + swayX * idle + pointer.y * 0.12 * pointer.hover;
-    device.position.set(current.x + pointer.x * 0.22 * pointer.hover * idle, current.y + Math.sin(elapsed * 0.8) * 0.085 * idle - pointer.y * 0.08 * pointer.hover * idle, pose.depth * travel);
-    device.rotation.set(rotationX, rotationY, current.rotZ + pose.roll * bump + swayZ * idle + pointer.x * 0.16 * pointer.hover * idle + mouseSway * 0.055 * idle);
-    device.scale.setScalar(current.scale * (1 - 0.22 * bump * idle));
+    const rotationY = current.rotY + pose.swing * bump + swayY + pointer.x * 1.1 * pointer.hover;
+    const rotationX = current.rotX + pose.tilt * bump + swayX + pointer.y * 0.12 * pointer.hover;
+    device.position.set(current.x + pointer.x * 0.22 * pointer.hover, current.y + Math.sin(elapsed * 0.8) * 0.085 - pointer.y * 0.08 * pointer.hover, pose.depth * travel);
+    device.rotation.set(rotationX, rotationY, current.rotZ + pose.roll * bump + swayZ + pointer.x * 0.16 * pointer.hover + mouseSway * 0.055);
+    device.scale.setScalar(current.scale * (1 - 0.22 * bump));
 
     const front = params.depth / 2;
     rearMesh.position.z = -front - 0.002;
@@ -1099,27 +1094,25 @@ if (renderer) {
     auraColor.lerp(tempColor.setHex(auraTarget), 1 - Math.exp(-delta * 3));
     rimLight.color.copy(auraColor).lerp(tempColor.setHex(COLOR_CYAN), 0.28);
     fillLight.color.copy(auraColor);
-    rimLight.intensity = 0.95 + Math.sin(elapsed * 0.4) * 0.08 * idle;
-    gridTexture.offset.y = (elapsed * 0.007 * idle) % 1;
+    rimLight.intensity = 0.95 + Math.sin(elapsed * 0.4) * 0.08;
+    gridTexture.offset.y = (elapsed * 0.007) % 1;
 
-    particles.rotation.y = Math.sin(elapsed * 0.035) * 0.055 * idle;
-    particles.rotation.x = Math.cos(elapsed * 0.028) * 0.035 * idle;
+    particles.rotation.y = Math.sin(elapsed * 0.035) * 0.055;
+    particles.rotation.x = Math.cos(elapsed * 0.028) * 0.035;
     atmosphereClouds.forEach((cloud, i) => {
-      cloud.position.x = [-5, 5, 0][i] + Math.sin(elapsed * 0.035 + i * 1.7) * 0.8 * idle;
-      cloud.material.rotation = Math.sin(elapsed * 0.02 + i) * 0.025 * idle;
+      cloud.position.x = [-5, 5, 0][i] + Math.sin(elapsed * 0.035 + i * 1.7) * 0.8;
+      cloud.material.rotation = Math.sin(elapsed * 0.02 + i) * 0.025;
     });
 
     boost += (0 - boost) * (1 - Math.exp(-delta * 2.2));
-    if (!reduceMotion) {
-      const positions = particleGeometry.attributes.position.array;
-      const speed = 0.55 * (1 + boost * 16);
-      for (let i = 0; i < PARTICLE_COUNT; i += 1) {
-        let z = positions[i * 3 + 2] + delta * speed;
-        if (z > PARTICLE_NEAR) z -= PARTICLE_SPAN;
-        positions[i * 3 + 2] = z;
-      }
-      particleGeometry.attributes.position.needsUpdate = true;
+    const positions = particleGeometry.attributes.position.array;
+    const speed = 0.55 * (1 + boost * 16);
+    for (let i = 0; i < PARTICLE_COUNT; i += 1) {
+      let z = positions[i * 3 + 2] + delta * speed;
+      if (z > PARTICLE_NEAR) z -= PARTICLE_SPAN;
+      positions[i * 3 + 2] = z;
     }
+    particleGeometry.attributes.position.needsUpdate = true;
 
     renderer.render(scene, camera);
   }

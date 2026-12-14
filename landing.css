@@ -619,12 +619,6 @@ body.light-theme .price-card-featured { background: #E2DDFF; }
   border-top: 1px solid var(--outline-variant);
 }
 
-body.reduced .slides-track, body.reduced .deck-bar i { transition: none; }
-
-body.reduced .scroll-hint span { animation: none; }
-
-body.reduced .screen-list li.is-current::after { animation: none; transform: scaleX(1); }
-
 @media (max-width: 900px) {
   .slide { align-items: stretch; }
   .slide-inner {
