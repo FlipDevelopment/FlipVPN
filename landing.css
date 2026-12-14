@@ -113,7 +113,7 @@ ul, ol { list-style: none; }
 
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
 
-.brand img { border-radius: 9px; }
+
 
 .badge {
   font-size: 11px;

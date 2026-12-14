@@ -5,7 +5,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 EMAIL = "notifications.ru.com@gmail.com"
-LEGAL = {"privacy.html", "terms.html", "delete-data.html", "index.html", "download.html"}
+LEGAL = {"privacy.html", "terms.html", "delete-data.html", "index.html"}
 SLIDES = [
     ("top", "Главная"),
     ("features", "Возможности"),
@@ -83,9 +83,6 @@ PAGES = {
 }
 
 DOWNLOAD = {
-    "title": "Скачать FlipVPN",
-    "sections": ["Скачать FlipVPN", "Android", "macOS", "Как установить"],
-    "links": ["index.html", "privacy.html", "terms.html", "delete-data.html"],
     "files": [
         "downloads/flipvpn-android.apk",
         "downloads/FlipVPN-macOS.dmg",
@@ -95,7 +92,7 @@ DOWNLOAD = {
 LANDING = {
     "title": "FlipVPN — VPN, который сам обходит блокировки",
     "sections": ["Что умеет FlipVPN", "Работает на ваших устройствах", "Как выглядит приложение", "Никаких настроек перед первым запуском", "Скачать FlipVPN", "Данные и правила"],
-    "links": ["privacy.html", "terms.html", "delete-data.html", "download.html"],
+    "links": ["privacy.html", "terms.html", "delete-data.html"],
     "images": ["assets/icon-512.png", "assets/tv-android.png", "assets/tv-android-light.png", "assets/screen-on.png"],
 }
 
@@ -223,8 +220,9 @@ def check_landing() -> list[str]:
             problems.append(f"{name}: missing image: {source}")
         elif asset.stat().st_size == 0:
             problems.append(f"{name}: empty image: {source}")
+    source_paths = {source.split("?", 1)[0] for source in sources}
     for image in LANDING["images"]:
-        if image not in sources:
+        if image not in source_paths:
             problems.append(f"{name}: image is not used: {image}")
 
     required = [
@@ -232,6 +230,8 @@ def check_landing() -> list[str]:
         'id="scene"', 'id="theme-toggle"', 'src="landing.js', 'href="landing.css',
         'class="platform-chips"', 'class="store-row"', 'class="legal-block"',
         'script-src \'self\'', "notifications.ru.com@gmail.com",
+        'https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn',
+        'iPhone и iPad · App Store', 'скоро в App Store', 'Как установить:',
     ]
     for marker in required:
         if marker not in text:
@@ -259,6 +259,10 @@ def check_landing() -> list[str]:
         problems.append(f"{name}: product name is missing")
     if "Keenetic" in text:
         problems.append(f"{name}: Keenetic is not publicly offered")
+    if "download.html" in text:
+        problems.append(f"{name}: download content must live in the slide, not a separate page")
+    if "apps.apple.com" in text:
+        problems.append(f"{name}: the App Store link must stay inactive")
     nav_match = re.search(r'<nav class="site-nav"[^>]*>(.*?)</nav>', text, re.S)
     if not nav_match:
         problems.append(f"{name}: landing navigation is missing")
@@ -274,55 +278,17 @@ def check_landing() -> list[str]:
     return problems
 
 
-def check_download() -> list[str]:
+def check_download_redirect() -> list[str]:
     name = "download.html"
     path = BASE / name
     if not path.is_file():
-        return [f"missing page: {name}"]
+        return [f"missing redirect: {name}"]
     text = path.read_text(encoding="utf-8")
-    problems = base_problems(name, text, DOWNLOAD)
-    lowered = text.lower()
-    if 'lang="ru"' not in lowered:
-        problems.append(f"{name}: must be Russian")
-
-    hrefs = re.findall(r'href="([^"]*)"', text)
-    external = [h for h in hrefs if h.startswith(("http://", "https://")) and h != "https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn"]
-    if external:
-        problems.append(f"{name}: external links are not allowed: {external}")
-    allowed = LEGAL | set(DOWNLOAD["files"]) | {"assets/icon-512.png", "download.html", "https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn"}
-    unexpected = sorted({
-        h for h in hrefs
-        if not h.startswith(("mailto:", "#"))
-        and h not in allowed
-        and not any(h.startswith(link + "#") for link in DOWNLOAD["links"])
-    })
-    if unexpected:
-        problems.append(f"{name}: unexpected href values: {unexpected}")
-    for link in DOWNLOAD["links"]:
-        if f'href="{link}"' not in text and f'href="{link}#' not in text:
-            problems.append(f"{name}: missing link to {link}")
-    for file in DOWNLOAD["files"]:
-        if f'href="{file}"' not in text:
-            problems.append(f"{name}: missing download link to {file}")
-    if "download" not in lowered:
-        problems.append(f"{name}: no download hint")
-
-    image = "assets/icon-512.png"
-    if image not in text or not (BASE / image).is_file():
-        problems.append(f"{name}: missing image {image}")
-    for marker in ('id="install"', 'class="page"', 'id="theme-light"', "Скачать APK", "Скачать DMG"):
-        if marker not in text:
-            problems.append(f"{name}: missing marker {marker}")
-    nav_links = {f"index.html#{anchor}": label for anchor, label in SLIDES}
-    nav_links["download.html"] = "Все загрузки"
-    nav_match = re.search(r'<nav class="nav-links"[^>]*>(.*?)</nav>', text, re.S)
-    if not nav_match:
-        problems.append(f"{name}: header navigation is missing")
-    else:
-        nav = nav_match.group(1)
-        for href, label in nav_links.items():
-            if f'href="{href}"' not in nav or label not in nav:
-                problems.append(f"{name}: header navigation is missing {label} -> {href}")
+    problems: list[str] = []
+    if 'http-equiv="refresh"' not in text or "url=index.html#download" not in text:
+        problems.append(f"{name}: must redirect to index.html#download")
+    if "<h1" in text or "download-card" in text:
+        problems.append(f"{name}: download content must live in the landing slide")
     return problems
 
 
@@ -333,10 +299,10 @@ def main() -> int:
         problems.extend(page_problems)
         if not page_problems:
             print(f"OK {name}: {(BASE / name).stat().st_size} bytes")
-    download_problems = check_download()
-    problems.extend(download_problems)
-    if not download_problems:
-        print(f"OK download.html: {(BASE / 'download.html').stat().st_size} bytes")
+    redirect_problems = check_download_redirect()
+    problems.extend(redirect_problems)
+    if not redirect_problems:
+        print("OK download.html: redirects to index.html#download")
     landing_problems = check_landing()
     problems.extend(landing_problems)
     if not landing_problems:

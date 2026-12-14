@@ -2,33 +2,32 @@
 
 The folder is the whole public site: a landing page `index.html` that presents the client and contains the download
 section `#download`, the privacy policy `privacy.html`, `terms.html` (terms of use), `delete-data.html` (how to request
-deletion), the `assets/` folder and the `downloads/` folder for the binaries. `download.html` remains a standalone mirror
-of the same download cards for a direct URL and installation instructions; the landing also links to it.
-The legal pages are English first, Russian second; the landing and the download page are Russian. No external
+deletion), the `assets/` folder and the `downloads/` folder for the binaries. The download experience is the
+`#download` slide of the landing; `download.html` is only a redirect to that slide for old links.
+The legal pages are English first, Russian second; the landing is Russian. No external
 resources and no cookies. The landing is the owner-approved Three.js slide deck: `index.html`, `landing.css`,
 `landing.js`, self-hosted `vendor/` and Figma-rendered screens in `assets/`. It follows the OS theme until the visitor
 explicitly chooses dark/light, and both themes use matching screenshots. It has eight slides, device morphing,
 clickable device/screen states, mouse-follow sway and direct APK/DMG download links. Slide transitions ease the track
 and use a deliberate wheel threshold so a tiny gesture does not flip the deck. The 3D device glides with a small
 swing and tilt instead of a full turn. Landing animation is forced: it runs regardless of the system reduced-motion
-preference. The landing and `download.html`
-share the same top navigation in slide order, and an incoming hash link selects the matching slide instead of
-letting the browser scroll the deck. The annual plan recommendation is the bottom note of the annual card; there is no separate badge.
-Keenetic is not currently offered on the public site. The legal pages and the
-standalone download page share the app-token theme and Inter typography; both retain their CSS-only switches, while the
-standalone page follows the OS light preference when the dark radio is selected. `check.py` verifies all five pages,
-including the landing's local runtime dependencies, direct downloads and legal/support links. The landing CSS and
-JS carry a `?v=` cache-busting query: bump it whenever either file changes so GitHub Pages clients fetch the new
-assets without waiting for the HTML cache to expire.
+preference. The landing top navigation follows the slide order, and an incoming hash link selects the matching slide
+instead of letting the browser scroll the deck. The annual plan recommendation is the bottom note of the annual card;
+there is no separate badge. The site icon is the rounded `Два пути` icon from the client Figma icon set (macOS frame `2126:267`, body
+`2126:268`), saved as `assets/icon-512.png`. Keenetic is not currently offered on the public site. The legal pages share the app-token
+theme and Inter typography and retain their CSS-only switches. `check.py` verifies the landing, the legal pages, the download redirect and the
+landing's runtime assets, direct downloads and legal/support links. The landing CSS, JS and icon carry a `?v=`
+cache-busting query: bump it whenever any of them changes so GitHub Pages clients fetch the new assets without
+waiting for the HTML cache to expire.
 
 The experimental folder `landing-3d/` is retained for reference only. Production edits belong in `index.html`,
 `landing.css`, `landing.js` and the root-level `assets/`/`vendor/`, not in that sandbox.
 
 The no-JavaScript landing expands all slides and shows static app images. Without WebGL the same static fallbacks
-remain available. Reduced-motion keeps slide navigation and state changes while suppressing decorative movement.
+remain available.
 
 Each legal page has the same pure-CSS language switch in the top-right corner: two radio inputs, two labels and
-`:checked` rules. The landing and the download page have no language switch.
+`:checked` rules. The landing has no language switch.
 The legal pages use no JavaScript; the default is English, and a printed page keeps the language that is open.
 The header title, version line and operator line follow the same switch, so the Russian view has no English
 leftovers.
@@ -47,8 +46,7 @@ The privacy page meets all four; the terms and deletion pages follow the same ru
 Upload the whole folder into **one directory** so that the relative links and `assets/` keep working. For example,
 `/var/www/legal/` gives:
 
-- landing: `https://<host>/legal/` (served from `index.html`);
-- download: `https://<host>/legal/download.html`;
+- landing: `https://<host>/legal/` (served from `index.html`, with the download section at `#download`);
 - privacy policy: `https://<host>/legal/privacy.html`;
 - terms of use: `https://<host>/legal/terms.html`;
 - delete your data: `https://<host>/legal/delete-data.html`.
@@ -61,13 +59,12 @@ Examples:
 
 Current hosting (owner, 2026-11-27): the repository `FlipDevelopment/FlipVPN` on GitHub Pages:
 
-- landing: `https://flipdevelopment.github.io/FlipVPN/`
-- download: `https://flipdevelopment.github.io/FlipVPN/download.html`
+- landing: `https://flipdevelopment.github.io/FlipVPN/` (download section at `#download`; the old `download.html` redirects there)
 - privacy policy: `https://flipdevelopment.github.io/FlipVPN/privacy.html`
 - terms of use: `https://flipdevelopment.github.io/FlipVPN/terms.html`
 - delete your data: `https://flipdevelopment.github.io/FlipVPN/delete-data.html`
 
-The repository must stay **public** and Pages must stay enabled, or all five URLs stop working. The `downloads/`
+The repository must stay **public** and Pages must stay enabled, or these URLs stop working. The `downloads/`
 folder is empty until the owner uploads `flipvpn-android.apk` and `FlipVPN-macOS.dmg`; the Keenetic IPK is not currently linked. See
 `downloads/README.md`. Use the privacy URL in
 the Play Console listing and the same URL in the app build property; use the deletion URL in Data safety.
