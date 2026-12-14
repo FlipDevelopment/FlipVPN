@@ -7,13 +7,14 @@ of the same download cards for a direct URL and installation instructions; the l
 The legal pages are English first, Russian second; the landing and the download page are Russian. No external
 resources and no cookies. The landing is the owner-approved Three.js slide deck: `index.html`, `landing.css`,
 `landing.js`, self-hosted `vendor/` and Figma-rendered screens in `assets/`. It follows the OS theme until the visitor
-explicitly chooses dark/light, and both themes use matching screenshots. It has seven slides, device morphing,
-clickable device/screen states, mouse-follow sway and direct APK/DMG download links. Keenetic is not currently offered on the public site. The legal pages and the
+explicitly chooses dark/light, and both themes use matching screenshots. It has eight slides, device morphing,
+clickable device/screen states, mouse-follow sway and direct APK/DMG download links. Slide transitions ease the track
+and use a deliberate wheel threshold so a tiny gesture does not flip the deck. The landing and `download.html`
+share the same top navigation. Keenetic is not currently offered on the public site. The legal pages and the
 standalone download page share the app-token theme and Inter typography; both retain their CSS-only switches, while the
 standalone page follows the OS light preference when the dark radio is selected. `check.py` verifies all five pages,
 including the landing's local runtime dependencies, direct downloads and legal/support links.
 
-The previous scrolling landing is retained as `archive/classic-landing.html`; it is not the public entry point.
 The experimental folder `landing-3d/` is retained for reference only. Production edits belong in `index.html`,
 `landing.css`, `landing.js` and the root-level `assets/`/`vendor/`, not in that sandbox.
 

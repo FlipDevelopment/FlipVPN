@@ -250,7 +250,7 @@ def check_download() -> list[str]:
     external = [h for h in hrefs if h.startswith(("http://", "https://")) and h != "https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn"]
     if external:
         problems.append(f"{name}: external links are not allowed: {external}")
-    allowed = LEGAL | set(DOWNLOAD["files"]) | {"assets/icon-512.png", "https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn"}
+    allowed = LEGAL | set(DOWNLOAD["files"]) | {"assets/icon-512.png", "download.html", "https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn"}
     unexpected = sorted({
         h for h in hrefs
         if not h.startswith(("mailto:", "#"))
@@ -274,6 +274,23 @@ def check_download() -> list[str]:
     for marker in ('id="install"', 'class="page"', 'id="theme-light"', "Скачать APK", "Скачать DMG"):
         if marker not in text:
             problems.append(f"{name}: missing marker {marker}")
+    nav_links = {
+        "index.html#features": "Возможности",
+        "index.html#devices": "Устройства",
+        "index.html#screens": "Скриншоты",
+        "index.html#pricing": "Цены",
+        "index.html#how": "Как работает",
+        "index.html#download": "Скачать",
+        "download.html": "Все загрузки",
+    }
+    nav_match = re.search(r'<nav class="nav-links"[^>]*>(.*?)</nav>', text, re.S)
+    if not nav_match:
+        problems.append(f"{name}: header navigation is missing")
+    else:
+        nav = nav_match.group(1)
+        for href, label in nav_links.items():
+            if f'href="{href}"' not in nav or label not in nav:
+                problems.append(f"{name}: header navigation is missing {label} -> {href}")
     return problems
 
 
@@ -292,6 +309,8 @@ def main() -> int:
     problems.extend(landing_problems)
     if not landing_problems:
         print(f"OK index.html: {(BASE / 'index.html').stat().st_size} bytes (landing)")
+    if (BASE / "archive").exists():
+        problems.append("archive: old landing folder must be removed")
     if problems:
         print("FAIL")
         for problem in problems:

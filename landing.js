@@ -58,6 +58,9 @@ const dots = Array.from(document.querySelectorAll('.dot'));
 const countEl = document.querySelector('.deck-count b');
 const barEl = document.querySelector('.deck-bar i');
 const slideCount = slides.length;
+const SLIDE_COOLDOWN_MS = 1300;
+const SLIDE_LOCK_MS = 1100;
+const WHEEL_THRESHOLD = 48;
 
 if (reduceMotion) document.body.classList.add('reduced');
 
@@ -129,7 +132,7 @@ function goTo(next) {
   index = clamped;
   wheelAccumulator = 0;
   wheelDirection = 0;
-  wheelCooldownUntil = performance.now() + (reduceMotion ? 160 : 1150);
+  wheelCooldownUntil = performance.now() + (reduceMotion ? 160 : SLIDE_COOLDOWN_MS);
   track.style.transform = `translateY(calc(var(--slide-h) * -${index}))`;
   locked = true;
   window.setTimeout(() => {
@@ -138,7 +141,7 @@ function goTo(next) {
       slide.style.visibility = i === index ? 'visible' : '';
       slide.style.zIndex = '';
     });
-  }, reduceMotion ? 60 : 950);
+  }, reduceMotion ? 60 : SLIDE_LOCK_MS);
   applySlideState();
   slideListeners.forEach((listener) => listener(index, previous));
 }
@@ -168,7 +171,7 @@ function bindNavigation() {
       wheelDirection = direction;
       wheelLastTime = now;
       wheelAccumulator += amount;
-      const threshold = event.deltaMode === 0 ? 24 : 1;
+      const threshold = event.deltaMode === 0 ? WHEEL_THRESHOLD : 1;
       if (Math.abs(wheelAccumulator) >= threshold) {
         goTo(index + Math.sign(wheelAccumulator));
         wheelAccumulator = 0;
