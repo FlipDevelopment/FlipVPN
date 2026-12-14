@@ -14,7 +14,8 @@ swing and tilt instead of a full turn. Landing animation is forced: it runs rega
 preference. The landing top navigation follows the slide order, and an incoming hash link selects the matching slide
 instead of letting the browser scroll the deck. The annual plan recommendation is the bottom note of the annual card;
 there is no separate badge. The site icon is the rounded `Два пути` icon from the client Figma icon set (macOS frame `2126:267`, body
-`2126:268`), saved as `assets/icon-512.png`. Keenetic is not currently offered on the public site. The legal pages share the app-token
+`2126:268`), saved as `assets/icon-512.png`. The `Доступ и аккаунт` device screen uses Figma `Профиль · Способы входа` frames
+`4840:132974` (dark) and `4840:133068` (light). Keenetic is not currently offered on the public site. The legal pages share the app-token
 theme and Inter typography and retain their CSS-only switches. `check.py` verifies the landing, the legal pages, the download redirect and the
 landing's runtime assets, direct downloads and legal/support links. The landing CSS, JS and icon carry a `?v=`
 cache-busting query: bump it whenever any of them changes so GitHub Pages clients fetch the new assets without
