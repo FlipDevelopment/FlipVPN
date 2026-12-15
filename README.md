@@ -3,7 +3,7 @@
 The folder is the whole public site: a landing page `index.html` that presents the client and contains the download
 section `#download`, the privacy policy `privacy.html`, `terms.html` (terms of use), `delete-data.html` (how to request
 deletion), the `assets/` folder and the `downloads/` folder for the binaries. The download experience is the
-`#download` slide of the landing, a uniform 2x2 grid of four platform cards (Android APK, macOS DMG, active Google Play, inactive iPhone/iPad App Store); `download.html` is only a redirect to that slide for old links.
+`#download` slide of the landing, a uniform 2x2 grid of four platform cards (active Google Play first, Android APK next to it, macOS DMG, inactive iPhone/iPad App Store); `download.html` is only a redirect to that slide for old links.
 The legal pages are English first, Russian second; the landing is Russian. No external
 resources and no cookies. The landing is the owner-approved Three.js slide deck: `index.html`, `landing.css`,
 `landing.js`, self-hosted `vendor/` and Figma-rendered screens in `assets/`. It follows the OS theme until the visitor
@@ -11,7 +11,7 @@ explicitly chooses dark/light, and both themes use matching screenshots. It has 
 clickable device/screen states, mouse-follow sway and direct APK/DMG download links. Slide transitions ease the track
 and use a deliberate wheel threshold so a tiny gesture does not flip the deck. The 3D device glides with a small
 swing and tilt instead of a full turn. Landing animation is forced: it runs regardless of the system reduced-motion
-preference. The landing top navigation follows the slide order, and an incoming hash link selects the matching slide
+preference. The landing top navigation follows the slide order, the 3D device alternates sides on consecutive slides, and an incoming hash link selects the matching slide
 instead of letting the browser scroll the deck. The annual plan recommendation is the bottom note of the annual card;
 there is no separate badge. The site icon is the rounded `Два пути` icon from the client Figma icon set (macOS frame `2126:267`, body
 `2126:268`), saved as `assets/icon-512.png`. The `Доступ и аккаунт` device screen uses Figma `Профиль · Способы входа` frames

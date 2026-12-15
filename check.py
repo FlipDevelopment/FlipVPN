@@ -263,6 +263,17 @@ def check_landing() -> list[str]:
         problems.append(f"{name}: download content must live in the slide, not a separate page")
     if "apps.apple.com" in text:
         problems.append(f"{name}: the App Store link must stay inactive")
+    download_grid = re.search(r'<div class="download-grid">(.*?)</div>', text, re.S)
+    if not download_grid:
+        problems.append(f"{name}: download card grid is missing")
+    else:
+        card_titles = re.findall(r'<b>([^<]+)</b>', download_grid.group(1))
+        if card_titles != ["Google Play", "Android", "macOS", "iPhone и iPad · App Store"]:
+            problems.append(f"{name}: download cards must start with Google Play, then Android: {card_titles}")
+    slide_classes = [classes for classes, _ in re.findall(r'<section class="([^"]+)" id="([^"]+)"', text) if "slide" in classes.split()]
+    slide_flipped = ["is-flipped" in classes.split() for classes in slide_classes]
+    if slide_flipped != [False, True, False, True, False, True, False, True]:
+        problems.append(f"{name}: slide device sides must alternate: {slide_flipped}")
     nav_match = re.search(r'<nav class="site-nav"[^>]*>(.*?)</nav>', text, re.S)
     if not nav_match:
         problems.append(f"{name}: landing navigation is missing")
