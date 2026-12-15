@@ -48,7 +48,8 @@ The bank pages default to Russian with an English switch and share `bank/bank.cs
 allows only the local stylesheet and images. The operator is individual entrepreneur Moseevskiy Egor Alekseevich,
 INN 310259662528; full bank details are on `bank/contacts.html`. The prices are 249 ₽ for 1 month, 1 199 ₽ for
 6 months and 1 990 ₽ for 12 months, one-off payment without auto-renewal; payment on the website or in the app
-redirects to the payment system page. The app `terms.html` is version 1.1 and references this set for paid
+redirects to the payment system page. The bank set intentionally does not repeat the landing benefit line
+«До 5 устройств · обход белых списков · без аккаунта»; `check.py` rejects those claims in the bank pages. The app `terms.html` is version 1.1 and references this set for paid
 subscriptions and payment data. The operator details are aligned across `privacy.html`, `terms.html` and
 `delete-data.html` as well: all three are version 1.1, effective 15 December 2026. `check.py` validates all bank
 pages, their links, prices, dates and operator details.

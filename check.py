@@ -169,6 +169,14 @@ BANK_PAGES = {
 }
 
 BANK_HREFS = set(BANK_PAGES)
+BANK_OMITTED_CLAIMS = (
+    "до 5 устройств",
+    "обход белых списков",
+    "без аккаунта",
+    "up to 5 devices",
+    "whitelist bypass",
+    "no account",
+)
 
 DOWNLOAD = {
     "files": [
@@ -357,6 +365,10 @@ def check_bank_page(name: str, rules: dict) -> list[str]:
     for marker in rules.get("required", []):
         if marker not in text:
             problems.append(f"{name}: missing required text {marker}")
+    lowered = text.lower()
+    for phrase in BANK_OMITTED_CLAIMS:
+        if phrase in lowered:
+            problems.append(f"{name}: removed feature claim is present: {phrase}")
     radios = re.findall(r'<input[^>]*type="radio"[^>]*id="(lang-[a-z]{2})"[^>]*>', text)
     if sorted(radios) != ["lang-en", "lang-ru"]:
         problems.append(f"{name}: language radio inputs are wrong: {radios}")
