@@ -33,6 +33,8 @@ const SCREENS = {
   profileLight: { src: 'assets/screen-profile-light.png?v=20261215-3', aura: COLOR_CYAN },
   devices: { src: 'assets/screen-devices.png', aura: COLOR_PRIMARY },
   devicesLight: { src: 'assets/screen-devices-light.png', aura: COLOR_CYAN },
+  devicesRouter: { src: 'assets/screen-devices-router.png?v=20261215-6', aura: COLOR_PRIMARY },
+  devicesRouterLight: { src: 'assets/screen-devices-router-light.png?v=20261215-6', aura: COLOR_CYAN },
   tablet: { src: 'assets/tv-android.png', aura: COLOR_CYAN },
   tabletLight: { src: 'assets/tv-android-light.png', aura: COLOR_CYAN },
   tv: { src: 'assets/tv-android.png', aura: COLOR_PRIMARY },

@@ -231,7 +231,7 @@ def check_landing() -> list[str]:
         'class="platform-chips"', 'class="legal-block"',
         'script-src \'self\'', "notifications.ru.com@gmail.com",
         'https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn',
-        'iPhone и iPad · App Store', 'Скоро в App Store', 'Как установить:',
+        'data-screen="devicesRouter"', 'iPhone и iPad · App Store', 'Скоро в App Store', 'Как установить:',
     ]
     for marker in required:
         if marker not in text:
