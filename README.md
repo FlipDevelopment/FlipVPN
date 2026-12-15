@@ -3,12 +3,12 @@
 The folder is the whole public site: a landing page `index.html` that presents the client and contains the download
 section `#download`, the privacy policy `privacy.html`, `terms.html` (terms of use), `delete-data.html` (how to request
 deletion), the `assets/` folder and the `downloads/` folder for the binaries. The download experience is the
-`#download` slide of the landing, a uniform 2x2 grid of four platform cards (active Google Play first, Android APK next to it, macOS DMG, inactive iPhone/iPad App Store); `download.html` is only a redirect to that slide for old links.
+`#download` slide of the landing, a uniform 2x2 grid of four platform cards (active Google Play first; Android, macOS and iPhone/iPad cards are inactive until the direct files and the App Store listing are published); `download.html` is only a redirect to that slide for old links.
 The legal pages are English first, Russian second; the landing is Russian. No external
 resources and no cookies. The landing is the owner-approved Three.js slide deck: `index.html`, `landing.css`,
 `landing.js`, self-hosted `vendor/` and Figma-rendered screens in `assets/`. It follows the OS theme until the visitor
 explicitly chooses dark/light, and both themes use matching screenshots. It has eight slides, device morphing,
-clickable device/screen states, mouse-follow sway and direct APK/DMG download links. Slide transitions ease the track
+clickable device/screen states, mouse-follow sway and an active Google Play link; the Android and macOS direct cards stay inactive until the owner publishes the files. Slide transitions ease the track
 and use a deliberate wheel threshold so a tiny gesture does not flip the deck. The 3D device glides with a small
 swing and tilt instead of a full turn. Landing animation is forced: it runs regardless of the system reduced-motion
 preference. The landing top navigation follows the slide order, the 3D device alternates sides on consecutive slides, and an incoming hash link selects the matching slide
@@ -17,7 +17,7 @@ there is no separate badge. The site icon is the rounded `Два пути` icon 
 `2126:268`), saved as `assets/icon-512.png`. The `Доступ и аккаунт` device screen uses Figma `Профиль · Способы входа` frames
 `4840:132974` (dark) and `4840:133068` (light). The pricing slide uses `Мои устройства · с роутером` frames `2404:140547` (dark) and `2404:140600` (light). The offline-access slide uses the TV device with the connected TV frames `4681:128091` (dark) and `4681:128250` (light). The floor grid texture is static: its radial alpha mask is sampled with clamp wrapping, so animating the texture offset makes the floor vanish periodically. Keenetic is not currently offered on the public site. The legal pages share the app-token
 theme and Inter typography and retain their CSS-only switches. `check.py` verifies the landing, the legal pages, the download redirect and the
-landing's runtime assets, direct downloads and legal/support links. The landing CSS, JS and icon carry a `?v=`
+landing's runtime assets, download card states and legal/support links. The landing CSS, JS and icon carry a `?v=`
 cache-busting query: bump it whenever any of them changes so GitHub Pages clients fetch the new assets without
 waiting for the HTML cache to expire.
 

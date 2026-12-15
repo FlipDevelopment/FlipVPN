@@ -207,8 +207,8 @@ def check_landing() -> list[str]:
         if f'href="{link}"' not in text and f'href="{link}#' not in text:
             problems.append(f"{name}: missing link to {link}")
     for file in DOWNLOAD["files"]:
-        if f'href="{file}"' not in text:
-            problems.append(f"{name}: missing direct download link to {file}")
+        if f'href="{file}"' in text:
+            problems.append(f"{name}: direct download must stay inactive: {file}")
 
     sources = re.findall(r'src="([^"]+)"', text)
     for source in sources:
@@ -272,6 +272,9 @@ def check_landing() -> list[str]:
         card_titles = re.findall(r'<b>([^<]+)</b>', download_grid.group(1))
         if card_titles != ["Google Play", "Android", "macOS", "iPhone и iPad · App Store"]:
             problems.append(f"{name}: download cards must start with Google Play, then Android: {card_titles}")
+        active_cards = re.findall(r'<a[^>]*href="([^"]+)"', download_grid.group(1))
+        if active_cards != ["https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn"]:
+            problems.append(f"{name}: Google Play must be the only active download card: {active_cards}")
     slide_classes = [classes for classes, _ in re.findall(r'<section class="([^"]+)" id="([^"]+)"', text) if "slide" in classes.split()]
     slide_flipped = ["is-flipped" in classes.split() for classes in slide_classes]
     if slide_flipped != [False, True, False, True, False, True, False, True]:
