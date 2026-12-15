@@ -38,13 +38,13 @@ PAGES = {
             "Дети",
             "Контакты",
         ],
-        "links": ["index.html", "terms.html", "delete-data.html"],
+        "links": ["index.html", "terms.html", "delete-data.html", "bank/privacy.html"],
     },
     "terms.html": {
         "title": "Terms of use",
         "sections": [
             "The service",
-            "Access time, advertisements and rewards",
+            "Access time, paid subscriptions, advertisements and rewards",
             "Acceptable use",
             "VPN limitations",
             "Privacy",
@@ -52,7 +52,7 @@ PAGES = {
             "Governing law and disputes",
             "Contact",
             "Сервис",
-            "Время доступа, реклама и награды",
+            "Время доступа, платные подписки, реклама и награды",
             "Допустимое использование",
             "Ограничения VPN",
             "Конфиденциальность",
@@ -60,7 +60,7 @@ PAGES = {
             "Применимое право и споры",
             "Контакты",
         ],
-        "links": ["index.html", "privacy.html", "delete-data.html"],
+        "links": ["index.html", "privacy.html", "delete-data.html", "bank/index.html", "bank/privacy.html", "bank/terms.html", "bank/prices.html"],
     },
     "delete-data.html": {
         "title": "Delete your data",
@@ -82,6 +82,94 @@ PAGES = {
     },
 }
 
+BANK_PAGES = {
+    "bank/index.html": {
+        "title": "Документы и тарифы / Documents and prices · FlipVPN",
+        "sections": ["Документы", "Оплата и цены", "Реквизиты", "Documents", "Payment and prices", "Requisites"],
+        "links": ["privacy.html", "terms.html", "prices.html", "contacts.html", "../index.html"],
+        "required": [
+            "249 ₽", "1 199 ₽", "1 990 ₽", "310259662528",
+            "40802810700003920888", "АО «ТБанк»", "044525974", "30101810145250000974",
+            "платёжной системы", "payment system",
+        ],
+    },
+    "bank/privacy.html": {
+        "title": "Политика конфиденциальности / Privacy policy · FlipVPN",
+        "sections": [
+            "Кто мы и на что распространяется Политика",
+            "Какие данные мы обрабатываем",
+            "Зачем и на каком основании",
+            "Кому передаются данные",
+            "Сколько мы храним данные",
+            "Как мы защищаем данные",
+            "Ваши права",
+            "Изменения Политики",
+            "Контакты",
+            "Who we are and what this policy covers",
+            "What data we process",
+            "Why we process it and on what basis",
+            "Who receives data",
+            "How long we keep data",
+            "How we protect data",
+            "Your rights",
+            "Changes to this policy",
+            "Contact",
+        ],
+        "links": ["index.html", "terms.html", "prices.html", "contacts.html", "../index.html", "../privacy.html"],
+        "required": ["платёжной системы", "payment system", "310259662528", "notifications.ru.com@gmail.com"],
+    },
+    "bank/terms.html": {
+        "title": "Пользовательское соглашение / User agreement · FlipVPN",
+        "sections": [
+            "Общие положения",
+            "Сервис",
+            "Подписка и тарифы",
+            "Оплата",
+            "Возврат и отказ от покупки",
+            "Допустимое использование",
+            "Ограничения VPN",
+            "Конфиденциальность",
+            "Интеллектуальная собственность",
+            "Ответственность",
+            "Изменения условий и прекращение",
+            "Применимое право и споры",
+            "Контакты",
+            "General",
+            "The service",
+            "Subscription and prices",
+            "Payment",
+            "Refunds and cancellation",
+            "Acceptable use",
+            "VPN limitations",
+            "Privacy",
+            "Intellectual property",
+            "Liability",
+            "Changes and termination",
+            "Governing law and disputes",
+            "Contact",
+        ],
+        "links": ["index.html", "privacy.html", "prices.html", "contacts.html", "../index.html", "../privacy.html"],
+        "required": ["249 ₽", "1 199 ₽", "1 990 ₽", "платёжной системы", "payment system", "310259662528"],
+    },
+    "bank/prices.html": {
+        "title": "Цены и тарифы / Prices and tariffs · FlipVPN",
+        "sections": ["Тарифы", "Что входит", "Оплата", "Возврат", "Tariffs", "What is included", "Payment", "Refunds"],
+        "links": ["index.html", "privacy.html", "terms.html", "contacts.html", "../index.html"],
+        "required": ["249 ₽", "1 199 ₽", "1 990 ₽", "платёжной системы", "payment system", "310259662528"],
+    },
+    "bank/contacts.html": {
+        "title": "Контакты поддержки / Support contacts · FlipVPN",
+        "sections": ["Поддержка", "Реквизиты", "Документы", "Support", "Requisites", "Documents"],
+        "links": ["index.html", "privacy.html", "terms.html", "prices.html", "../index.html"],
+        "required": [
+            "310259662528", "40802810700003920888", "АО «ТБанк»", "044525974", "30101810145250000974",
+            "notifications.ru.com@gmail.com",
+        ],
+    },
+}
+
+BANK_HREFS = set(BANK_PAGES)
+
 DOWNLOAD = {
     "files": [
         "downloads/flipvpn-android.apk",
@@ -92,12 +180,12 @@ DOWNLOAD = {
 LANDING = {
     "title": "FlipVPN — VPN, который сам обходит блокировки",
     "sections": ["Что умеет FlipVPN", "Работает на ваших устройствах", "Как выглядит приложение", "Никаких настроек перед первым запуском", "Скачать FlipVPN", "Данные и правила"],
-    "links": ["privacy.html", "terms.html", "delete-data.html"],
+    "links": ["privacy.html", "terms.html", "delete-data.html", "bank/index.html"],
     "images": ["assets/icon-512.png", "assets/tv-android.png", "assets/tv-android-light.png", "assets/screen-on.png"],
 }
 
 FORBIDDEN = ["example.com", "example.org", "localhost", "127.0.0.1", "TODO", "PLACEHOLDER", "lorem ipsum"]
-LEGAL_HREFS = LEGAL | {"terms.html", "delete-data.html"}
+LEGAL_HREFS = LEGAL | BANK_HREFS
 
 
 def base_problems(name: str, text: str, rules: dict) -> list[str]:
@@ -146,6 +234,37 @@ def check_legal(name: str, rules: dict) -> list[str]:
         if f'href="{link}"' not in text:
             problems.append(f"{name}: missing link to {link}")
 
+    for marker in (
+        "310259662528",
+        "Мосеевский Егор Алексеевич",
+        "Moseevskiy Egor Alekseevich",
+        "Version 1.1",
+        "Версия 1.1",
+        "15 декабря 2026",
+        "15 December 2026",
+    ):
+        if marker not in text:
+            problems.append(f"{name}: missing updated operator marker {marker}")
+
+    if name == "terms.html":
+        for marker in (
+            "Мосеевский Егор Алексеевич",
+            "Moseevskiy Egor Alekseevich",
+            "310259662528",
+            "Version 1.1 · Effective 15 December 2026",
+            "Версия 1.1 · Действует с 15 декабря 2026 года",
+        ):
+            if marker not in text:
+                problems.append(f"{name}: missing updated marker {marker}")
+        for phrase in (
+            "does not sell paid subscriptions",
+            "не продаёт платные подписки",
+            "does not process payments",
+            "не обрабатывает платежи",
+        ):
+            if phrase in text:
+                problems.append(f"{name}: stale payment statement: {phrase}")
+
     for lang in ('lang="en"', 'lang="ru"'):
         if lang not in text:
             problems.append(f"{name}: missing language marker: {lang}")
@@ -177,6 +296,85 @@ def check_legal(name: str, rules: dict) -> list[str]:
     return problems
 
 
+def check_bank_css() -> list[str]:
+    path = BASE / "bank" / "bank.css"
+    if not path.is_file():
+        return ["bank/bank.css: shared stylesheet is missing"]
+    css = path.read_text(encoding="utf-8")
+    problems: list[str] = []
+    for marker in (
+        "#lang-en:checked ~ main #russian",
+        "#lang-ru:checked ~ main #english",
+        "#lang-ru:checked ~ header .lang-en-only",
+        "#lang-ru:checked ~ footer .lang-en-only",
+    ):
+        if marker not in css:
+            problems.append(f"bank/bank.css: language switch rule is missing: {marker}")
+    return problems
+
+
+def check_bank_page(name: str, rules: dict) -> list[str]:
+    path = BASE / name
+    if not path.is_file():
+        return [f"missing page: {name}"]
+    text = path.read_text(encoding="utf-8")
+    problems = base_problems(name, text, rules)
+    if 'href="bank.css"' not in text:
+        problems.append(f"{name}: shared stylesheet is missing")
+    if '<html lang="ru">' not in text:
+        problems.append(f"{name}: document language must default to Russian")
+    if "style-src 'self'" not in text:
+        problems.append(f"{name}: CSP must allow the local stylesheet")
+    hrefs = re.findall(r'href="([^"]*)"', text)
+    external = [h for h in hrefs if h.startswith(("http://", "https://"))]
+    if external:
+        problems.append(f"{name}: external links are not allowed: {external}")
+    allowed = {"bank.css", "index.html", "privacy.html", "terms.html", "prices.html", "contacts.html", "../index.html", "../privacy.html", "../assets/icon-512.png"}
+    unexpected = sorted({h for h in hrefs if not h.startswith(("mailto:", "#")) and h not in allowed})
+    if unexpected:
+        problems.append(f"{name}: unexpected href values: {unexpected}")
+    for link in rules["links"]:
+        if f'href="{link}"' not in text:
+            problems.append(f"{name}: missing link to {link}")
+    for href in set(hrefs):
+        if href.startswith(("mailto:", "#")):
+            continue
+        target = ((BASE / name).parent / href.split("#", 1)[0].split("?", 1)[0]).resolve()
+        if not target.is_file():
+            problems.append(f"{name}: missing local target: {href}")
+    for marker in (
+        "310259662528",
+        "Мосеевский Егор Алексеевич",
+        "Moseevskiy Egor Alekseevich",
+        "15 декабря 2026",
+        "15 December 2026",
+        'class="lang-en-only"',
+        'class="lang-ru-only"',
+        'aria-label="Language"',
+    ):
+        if marker not in text:
+            problems.append(f"{name}: missing marker {marker}")
+    for marker in rules.get("required", []):
+        if marker not in text:
+            problems.append(f"{name}: missing required text {marker}")
+    radios = re.findall(r'<input[^>]*type="radio"[^>]*id="(lang-[a-z]{2})"[^>]*>', text)
+    if sorted(radios) != ["lang-en", "lang-ru"]:
+        problems.append(f"{name}: language radio inputs are wrong: {radios}")
+    if text.count('name="policy-language"') != 2:
+        problems.append(f"{name}: language radio group is not a single group")
+    if text.count(" checked") != 1:
+        problems.append(f"{name}: exactly one language must be selected by default")
+    if not re.search(r'<input[^>]*id="lang-ru"[^>]*checked', text):
+        problems.append(f"{name}: Russian must be the default language")
+    for language in ("en", "ru"):
+        if f'for="lang-{language}"' not in text:
+            problems.append(f"{name}: label for lang-{language} is missing")
+    positions = [text.find(marker) for marker in ('id="lang-en"', "<header>", "<main>", 'id="english"', 'id="russian"')]
+    if positions != sorted(positions) or -1 in positions:
+        problems.append(f"{name}: language toggle and sections are out of order: {positions}")
+    return problems
+
+
 def check_landing() -> list[str]:
     name = "index.html"
     path = BASE / name
@@ -192,7 +390,7 @@ def check_landing() -> list[str]:
     external = [h for h in hrefs if h.startswith(("http://", "https://")) and h != "https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn"]
     if external:
         problems.append(f"{name}: external links are not allowed: {external}")
-    allowed = LEGAL | set(DOWNLOAD["files"]) | {"https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn"}
+    allowed = LEGAL | BANK_HREFS | set(DOWNLOAD["files"]) | {"https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn"}
     local_assets = {"assets/icon-512.png", "landing.css"}
     unexpected = sorted({
         h for h in hrefs
@@ -312,6 +510,15 @@ def main() -> int:
     problems: list[str] = []
     for name, rules in PAGES.items():
         page_problems = check_legal(name, rules)
+        problems.extend(page_problems)
+        if not page_problems:
+            print(f"OK {name}: {(BASE / name).stat().st_size} bytes")
+    css_problems = check_bank_css()
+    problems.extend(css_problems)
+    if not css_problems:
+        print(f"OK bank/bank.css: {(BASE / 'bank' / 'bank.css').stat().st_size} bytes")
+    for name, rules in BANK_PAGES.items():
+        page_problems = check_bank_page(name, rules)
         problems.extend(page_problems)
         if not page_problems:
             print(f"OK {name}: {(BASE / name).stat().st_size} bytes")

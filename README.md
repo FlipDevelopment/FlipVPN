@@ -1,10 +1,10 @@
-# Privacy policy page for Google Play
+# FlipVPN public site
 
 The folder is the whole public site: a landing page `index.html` that presents the client and contains the download
-section `#download`, the privacy policy `privacy.html`, `terms.html` (terms of use), `delete-data.html` (how to request
-deletion), the `assets/` folder and the `downloads/` folder for the binaries. The download experience is the
+section `#download`, the Google Play legal pages `privacy.html`, `terms.html` (terms of use) and `delete-data.html` (how to request
+deletion), the separate bank and payment document set in `bank/`, the `assets/` folder and the `downloads/` folder for the binaries. The download experience is the
 `#download` slide of the landing, a uniform 2x2 grid of four platform cards (active Google Play first; Android, macOS and iPhone/iPad cards are inactive until the direct files and the App Store listing are published); `download.html` is only a redirect to that slide for old links.
-The legal pages are English first, Russian second; the landing is Russian. No external
+The Google Play legal pages are English first, Russian second; the bank documents default to Russian with an English switch; the landing is Russian. No external
 resources and no cookies. The landing is the owner-approved Three.js slide deck: `index.html`, `landing.css`,
 `landing.js`, self-hosted `vendor/` and Figma-rendered screens in `assets/`. It follows the OS theme until the visitor
 explicitly chooses dark/light, and both themes use matching screenshots. It has eight slides, device morphing,
@@ -15,8 +15,8 @@ preference. The landing top navigation follows the slide order, the 3D device al
 instead of letting the browser scroll the deck. The annual plan recommendation is the bottom note of the annual card;
 there is no separate badge. The site icon is the rounded `Два пути` icon from the client Figma icon set (macOS frame `2126:267`, body
 `2126:268`), saved as `assets/icon-512.png`. The `Доступ и аккаунт` device screen uses Figma `Профиль · Способы входа` frames
-`4840:132974` (dark) and `4840:133068` (light). The pricing slide uses `Мои устройства · с роутером` frames `2404:140547` (dark) and `2404:140600` (light). The offline-access slide uses the TV device with the connected TV frames `4681:128091` (dark) and `4681:128250` (light). The floor grid texture is static: its radial alpha mask is sampled with clamp wrapping, so animating the texture offset makes the floor vanish periodically. Keenetic is not currently offered on the public site. The legal pages share the app-token
-theme and Inter typography and retain their CSS-only switches. `check.py` verifies the landing, the legal pages, the download redirect and the
+`4840:132974` (dark) and `4840:133068` (light). The pricing slide uses `Мои устройства · с роутером` frames `2404:140547` (dark) and `2404:140600` (light). The offline-access slide uses the TV device with the connected TV frames `4681:128091` (dark) and `4681:128250` (light). The floor grid texture is static: its radial alpha mask is sampled with clamp wrapping, so animating the texture offset makes the floor vanish periodically. Keenetic is not currently offered on the public site. The Google Play legal pages retain their self-contained
+layout; the bank pages share `bank/bank.css`; both sets use the CSS-only language switch. `check.py` verifies the landing, the legal pages, the bank documents, the download redirect and the
 landing's runtime assets, download card states and legal/support links. The landing CSS, JS and icon carry a `?v=`
 cache-busting query: bump it whenever any of them changes so GitHub Pages clients fetch the new assets without
 waiting for the HTML cache to expire.
@@ -29,9 +29,29 @@ remain available.
 
 Each legal page has the same pure-CSS language switch in the top-right corner: two radio inputs, two labels and
 `:checked` rules. The landing has no language switch.
-The legal pages use no JavaScript; the default is English, and a printed page keeps the language that is open.
+The legal pages use no JavaScript; the Google Play set defaults to English and the bank set defaults to Russian, and a printed page keeps the language that is open.
 The header title, version line and operator line follow the same switch, so the Russian view has no English
 leftovers.
+
+## Bank and payment documents
+
+`bank/` holds the separate document set for the bank and for paid subscriptions. It does not replace the Google Play
+pages, which remain for the app.
+
+- `bank/index.html` — entry page with the document list, price summary, copy and the operator's bank details;
+- `bank/privacy.html` — privacy policy for the website and payments;
+- `bank/terms.html` — user agreement, including subscription payment and refunds;
+- `bank/prices.html` — current plans and what they include;
+- `bank/contacts.html` — support e-mail and full bank details.
+
+The bank pages default to Russian with an English switch and share `bank/bank.css`; they use no JavaScript and the CSP
+allows only the local stylesheet and images. The operator is individual entrepreneur Moseevskiy Egor Alekseevich,
+INN 310259662528; full bank details are on `bank/contacts.html`. The prices are 249 ₽ for 1 month, 1 199 ₽ for
+6 months and 1 990 ₽ for 12 months, one-off payment without auto-renewal; payment on the website or in the app
+redirects to the payment system page. The app `terms.html` is version 1.1 and references this set for paid
+subscriptions and payment data. The operator details are aligned across `privacy.html`, `terms.html` and
+`delete-data.html` as well: all three are version 1.1, effective 15 December 2026. `check.py` validates all bank
+pages, their links, prices, dates and operator details.
 
 ## What Google Play requires
 
@@ -64,6 +84,11 @@ Current hosting (owner, 2026-11-27): the repository `FlipDevelopment/FlipVPN` on
 - privacy policy: `https://flipdevelopment.github.io/FlipVPN/privacy.html`
 - terms of use: `https://flipdevelopment.github.io/FlipVPN/terms.html`
 - delete your data: `https://flipdevelopment.github.io/FlipVPN/delete-data.html`
+- bank documents: `https://flipdevelopment.github.io/FlipVPN/bank/`
+- bank privacy policy: `https://flipdevelopment.github.io/FlipVPN/bank/privacy.html`
+- bank user agreement: `https://flipdevelopment.github.io/FlipVPN/bank/terms.html`
+- bank prices: `https://flipdevelopment.github.io/FlipVPN/bank/prices.html`
+- support contacts: `https://flipdevelopment.github.io/FlipVPN/bank/contacts.html`
 
 The repository must stay **public** and Pages must stay enabled, or these URLs stop working. The `downloads/`
 folder is empty until the owner uploads `flipvpn-android.apk` and `FlipVPN-macOS.dmg`; the Keenetic IPK is not currently linked. See
