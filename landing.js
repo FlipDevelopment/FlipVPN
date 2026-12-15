@@ -39,6 +39,8 @@ const SCREENS = {
   tabletLight: { src: 'assets/tv-android-light.png', aura: COLOR_CYAN },
   tv: { src: 'assets/tv-android.png', aura: COLOR_PRIMARY },
   tvLight: { src: 'assets/tv-android-light.png', aura: COLOR_CYAN },
+  tvConnected: { src: 'assets/tv-connected.png?v=20261215-7', aura: COLOR_PRIMARY },
+  tvConnectedLight: { src: 'assets/tv-connected-light.png?v=20261215-7', aura: COLOR_CYAN },
 };
 
 const CYCLE_TYPES = [['phone', 'off'], ['tablet', 'tablet'], ['tv', 'tv']];
@@ -849,7 +851,6 @@ if (renderer) {
     frameMaterial.color.setHex(light ? 0xb9bfd0 : 0x565b73);
     rearMaterial.color.setHex(light ? 0xc6ccdc : 0x242a3d);
     cameraBumpMaterial.color.setHex(light ? 0x939cb2 : 0x161b2b);
-    gridTexture.offset.set(0, 0);
     floor.material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
     floor.material.color.setHex(light ? 0x7783a4 : 0xffffff);
     floor.material.opacity = light ? 0.22 : (window.innerWidth < 900 ? 0.07 : 0.17);
@@ -1136,7 +1137,6 @@ if (renderer) {
     rimLight.color.copy(auraColor).lerp(tempColor.setHex(COLOR_CYAN), 0.28);
     fillLight.color.copy(auraColor);
     rimLight.intensity = 0.95 + Math.sin(elapsed * 0.4) * 0.08;
-    gridTexture.offset.y = (elapsed * 0.007) % 1;
 
     particles.rotation.y = Math.sin(elapsed * 0.035) * 0.055;
     particles.rotation.x = Math.cos(elapsed * 0.028) * 0.035;

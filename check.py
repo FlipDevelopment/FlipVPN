@@ -231,7 +231,7 @@ def check_landing() -> list[str]:
         'class="platform-chips"', 'class="legal-block"',
         'script-src \'self\'', "notifications.ru.com@gmail.com",
         'https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn',
-        'data-screen="devicesRouter"', 'iPhone и iPad · App Store', 'Скоро в App Store', 'Как установить:',
+        'data-screen="devicesRouter"', 'data-screen="tvConnected"', 'iPhone и iPad · App Store', 'Скоро в App Store', 'Как установить:',
     ]
     for marker in required:
         if marker not in text:
@@ -251,6 +251,8 @@ def check_landing() -> list[str]:
         problems.append(f"{name}: reduced-motion CSS branch must be removed")
     if "window.location.hash" not in js or "window.scrollTo(0, 0)" not in js:
         problems.append(f"{name}: external hash links must select the landing slide")
+    if "gridTexture.offset" in js:
+        problems.append(f"{name}: the floor grid texture must stay static")
     if "scrollRestoration" not in js or "window.addEventListener('scroll'" not in js:
         problems.append(f"{name}: the landing must keep the document at the top")
     if 'src="landing.js?v=' not in text or 'href="landing.css?v=' not in text:
