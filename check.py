@@ -2,6 +2,7 @@
 import base64
 import re
 import sys
+from html import unescape
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -198,6 +199,50 @@ LANDING = {
     "links": ["privacy.html", "terms.html", "delete-data.html", "bank/index.html", "bank/privacy.html", "bank/terms.html", "bank/prices.html", "bank/contacts.html"],
     "images": ["assets/icon-512.png", "assets/tv-android.png", "assets/tv-android-light.png", "assets/screen-on.png"],
 }
+
+PURCHASE_EMAIL_VALID = (
+    "name@mail.ru",
+    "user.name@example.com",
+    "user+tag@example.co.uk",
+    "user_name@example.com",
+    "user%test@example.com",
+    "user&tag@example.com",
+    "A@B.CO",
+    "a@b1.co",
+    "user@my-domain.example.com",
+    "a@xn--e1afmkfd.xn--p1ai",
+    "o'connor@example.com",
+    "a" * 64 + "@example.com",
+    "a@" + "b" * 63 + ".com",
+    "a" * 64 + "@" + "b" * 63 + "." + "c" * 63 + "." + "d" * 58 + ".ru",
+)
+
+PURCHASE_EMAIL_INVALID = (
+    "",
+    "name",
+    "name@",
+    "@mail.ru",
+    "name@mail",
+    "name@mail.",
+    "name@.mail.ru",
+    "name@mail..ru",
+    "name@mail.c",
+    "name@mail.123",
+    "name@-mail.ru",
+    "name@mail-.ru",
+    "name@mail_.ru",
+    "na me@mail.ru",
+    "na..me@mail.ru",
+    ".name@mail.ru",
+    "name.@mail.ru",
+    "name@@mail.ru",
+    "name@mail@ru",
+    "a" * 65 + "@example.com",
+    "a@" + "b" * 64 + ".com",
+    "a@example." + "c" * 64,
+    "a" * 64 + "@" + "b" * 63 + "." + "c" * 63 + "." + "d" * 59 + ".ru",
+    "a@example.xn--p1a-",
+)
 
 FORBIDDEN = ["example.com", "example.org", "localhost", "127.0.0.1", "TODO", "PLACEHOLDER", "lorem ipsum"]
 LEGAL_HREFS = LEGAL | BANK_HREFS
@@ -406,6 +451,32 @@ def check_bank_page(name: str, rules: dict) -> list[str]:
     return problems
 
 
+def purchase_email_problems(text: str) -> list[str]:
+    name = "index.html"
+    tag_match = re.search(r'<input\b[^>]*\bid="purchase-email"[^>]*>', text, re.S)
+    if not tag_match:
+        return [f"{name}: purchase-email input is missing"]
+    input_tag = tag_match.group(0)
+    problems: list[str] = []
+    if 'maxlength="254"' not in input_tag:
+        problems.append(f"{name}: purchase-email must limit the address to 254 characters")
+    pattern_match = re.search(r'\bpattern="([^"]+)"', input_tag)
+    if not pattern_match:
+        return problems + [f"{name}: purchase-email must enforce an email pattern"]
+    pattern = unescape(pattern_match.group(1))
+    try:
+        compiled = re.compile(pattern)
+    except re.error as error:
+        return problems + [f"{name}: purchase-email pattern is invalid: {error}"]
+    for address in PURCHASE_EMAIL_VALID:
+        if compiled.fullmatch(address) is None:
+            problems.append(f"{name}: purchase-email pattern rejects {address!r}")
+    for address in PURCHASE_EMAIL_INVALID:
+        if compiled.fullmatch(address) is not None:
+            problems.append(f"{name}: purchase-email pattern accepts {address!r}")
+    return problems
+
+
 def check_landing() -> list[str]:
     name = "index.html"
     path = BASE / name
@@ -470,6 +541,7 @@ def check_landing() -> list[str]:
     for marker in required:
         if marker not in text:
             problems.append(f"{name}: missing marker {marker}")
+    problems.extend(purchase_email_problems(text))
     if text.count('class="btn btn-primary price-buy"') != 3:
         problems.append(f"{name}: each of the three tariffs needs a buy button")
     for path in ["landing.js", "landing.css", "vendor/three.module.min.js", "vendor/fonts/inter-cyrillic-wght-normal.woff2", "vendor/fonts/inter-latin-wght-normal.woff2"]:

@@ -67,9 +67,12 @@ same dialog for each plan through `../index.html?plan=1m#pricing` (and `6m`/`12m
 cheat sheet and the Platega API docs, the current flow is deliberately a stub: no Platega API call is made, no real
 transaction is performed, and no merchant credentials (`X-MerchantId`/`X-Secret`) are placed in the client. A valid
 submit shows the temporary payment-unavailable message. The required e-mail is the receipt and chargeback contact;
-the stub does not send or store it. When Platega is connected, create the payment link on a server, keep the
-merchant credentials there, and redirect the user to the returned payment URL. `check.py` requires the dialog, the
-required e-mail form and the three buy buttons, and rejects merchant credential names in the landing.
+the stub does not send or store it. The e-mail input restricts the address to a 1-64 character local part, a dotted
+domain with 1-63 character labels and a 2-63 character TLD, and rejects leading, trailing and repeated dots;
+`check.py` extracts the input `pattern` and tests valid and invalid examples. When Platega is connected, create the
+payment link on a server, keep the merchant credentials there, and redirect the user to the returned payment URL.
+`check.py` requires the dialog, the required e-mail form, its format validation and the three buy buttons, and rejects
+merchant credential names in the landing.
 
 ## What Google Play requires
 
