@@ -9,7 +9,7 @@
 <title>FlipVPN — VPN, который подключается в одно касание</title>
 <meta name="description" content="FlipVPN — VPN для Android и других устройств. Один тап: приложение само выберет сервер и параметры подключения. Без аккаунта и без обязательной подписки.">
 <link rel="icon" href="assets/icon-512.png?v=20261215-2">
-<link rel="stylesheet" href="landing.css?v=20261216-2">
+<link rel="stylesheet" href="landing.css?v=20261216-3">
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -206,12 +206,15 @@
         <div class="pricing-grid">
           <article class="price-card">
             <h3>1 месяц</h3><strong>249 ₽</strong><span>за месяц</span><p>Попробовать все возможности</p>
+            <button class="btn btn-primary price-buy" type="button" data-plan="1m" data-title="1 месяц" data-price="249 ₽" aria-label="Купить тариф «1 месяц» за 249 ₽">Купить</button>
           </article>
           <article class="price-card">
             <h3>6 месяцев</h3><strong>1 199 ₽</strong><span>199,83 ₽ / месяц</span><p>Выгода 20 %</p>
+            <button class="btn btn-primary price-buy" type="button" data-plan="6m" data-title="6 месяцев" data-price="1 199 ₽" aria-label="Купить тариф «6 месяцев» за 1 199 ₽">Купить</button>
           </article>
           <article class="price-card price-card-featured">
             <h3>12 месяцев</h3><strong>1 990 ₽</strong><span>165,83 ₽ / месяц</span><p>Выгоднее всего</p>
+            <button class="btn btn-primary price-buy" type="button" data-plan="12m" data-title="12 месяцев" data-price="1 990 ₽" aria-label="Купить тариф «12 месяцев» за 1 990 ₽">Купить</button>
           </article>
         </div>
         <p class="footnote">Оплата один раз · без автопродления · лимит платежа 10 000 ₽</p>
@@ -277,7 +280,26 @@
   <span class="footer-code" title="Код проверки">PlaVER</span>
 </footer>
 
+
+<dialog class="purchase-dialog" id="purchase-dialog" aria-labelledby="purchase-title">
+  <button class="purchase-close" type="button" id="purchase-close" aria-label="Закрыть">×</button>
+  <p class="purchase-kicker">Оплата</p>
+  <h2 id="purchase-title">Оформление подписки</h2>
+  <div class="purchase-summary">
+    <span class="purchase-plan" id="purchase-plan">1 месяц</span>
+    <strong class="purchase-price" id="purchase-price">249 ₽</strong>
+  </div>
+  <p class="purchase-note">Оплата разовая, без автопродления. Лимит платежа — 10 000 ₽.</p>
+  <form class="purchase-form" id="purchase-form">
+    <label class="purchase-label" for="purchase-email">Электронная почта <span class="purchase-required" aria-hidden="true">*</span></label>
+    <input class="purchase-input" id="purchase-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru" aria-describedby="purchase-email-hint" required>
+    <p class="purchase-hint" id="purchase-email-hint">Обязательное поле. Нужна для чека и связи по вопросам платежа.</p>
+    <button class="btn btn-primary purchase-submit" type="submit">Оплатить</button>
+  </form>
+  <p class="purchase-status" id="purchase-status" role="status" aria-live="polite" hidden>Оплата пока недоступна. Приём платежей ещё не подключён — деньги не списаны.</p>
+</dialog>
+
 <noscript><style>.slide{position:relative!important;top:auto!important;height:auto!important;min-height:100vh;visibility:visible!important}.slide-inner{opacity:1!important;transform:none!important}.slides-track{height:auto!important;transform:none!important}.slide-device-space{min-height:420px}.device-fallback{display:block!important}.fcard p,.dtext small,.dcard small,#download .section-intro,#download .legal-block p,#download .copyright{display:block!important}.dots,.deck-hud,.scroll-hint{display:none!important}body{overflow:auto!important;height:auto!important}</style><p class="noscript-note">Статическая версия. Для 3D-сцен и слайдов нужен JavaScript.</p></noscript>
-<script type="module" src="landing.js?v=20261216-1"></script>
+<script type="module" src="landing.js?v=20261216-2"></script>
 </body>
 </html>

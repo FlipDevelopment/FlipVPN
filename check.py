@@ -153,9 +153,9 @@ BANK_PAGES = {
     },
     "bank/prices.html": {
         "title": "Цены и тарифы / Prices and tariffs · FlipVPN",
-        "sections": ["Тарифы", "Что входит", "Оплата", "Возврат", "Tariffs", "What is included", "Payment", "Refunds"],
+        "sections": ["Тарифы", "Оформление", "Что входит", "Оплата", "Возврат", "Tariffs", "Checkout", "What is included", "Payment", "Refunds"],
         "links": ["index.html", "privacy.html", "terms.html", "contacts.html", "../index.html"],
-        "required": ["249 ₽", "1 199 ₽", "1 990 ₽", "платёжной системы", "payment system", "310259662528", "10 000 ₽", "PlaVER"],
+        "required": ["249 ₽", "1 199 ₽", "1 990 ₽", "платёжной системы", "payment system", "310259662528", "10 000 ₽", "PlaVER", "../index.html?plan=1m#pricing", "../index.html?plan=6m#pricing", "../index.html?plan=12m#pricing"],
     },
     "bank/contacts.html": {
         "title": "Контакты поддержки / Support contacts · FlipVPN",
@@ -210,7 +210,7 @@ def base_problems(name: str, text: str, rules: dict) -> list[str]:
     if len(text.encode("utf-8")) > 400_000:
         problems.append(f"{name}: page is larger than 400 KB")
     for tag in ("<script", "<iframe", "<object", "<embed", "<form", "<video", "<audio", "@import", "url(http"):
-        if tag in lowered and not (name == "index.html" and tag == "<script"):
+        if tag in lowered and not (name == "index.html" and tag in ("<script", "<form")):
             problems.append(f"{name}: forbidden content: {tag}")
     if 'http-equiv="Content-Security-Policy"' not in text:
         problems.append(f"{name}: CSP meta tag is missing")
@@ -341,7 +341,7 @@ def check_bank_page(name: str, rules: dict) -> list[str]:
     problems = base_problems(name, text, rules)
     if EXCLUDED_COPY.search(text):
         problems.append(f"{name}: excluded wording is present")
-    if 'href="bank.css"' not in text:
+    if 'href="bank.css' not in text:
         problems.append(f"{name}: shared stylesheet is missing")
     if '<html lang="ru">' not in text:
         problems.append(f"{name}: document language must default to Russian")
@@ -351,8 +351,8 @@ def check_bank_page(name: str, rules: dict) -> list[str]:
     external = [h for h in hrefs if h.startswith(("http://", "https://"))]
     if external:
         problems.append(f"{name}: external links are not allowed: {external}")
-    allowed = {"bank.css", "index.html", "privacy.html", "terms.html", "prices.html", "contacts.html", "../index.html", "../privacy.html", "../assets/icon-512.png"}
-    unexpected = sorted({h for h in hrefs if not h.startswith(("mailto:", "#")) and h not in allowed})
+    allowed = {"bank.css", "index.html", "privacy.html", "terms.html", "prices.html", "contacts.html", "../index.html", "../privacy.html", "../assets/icon-512.png", "../index.html?plan=1m#pricing", "../index.html?plan=6m#pricing", "../index.html?plan=12m#pricing"}
+    unexpected = sorted({h for h in hrefs if not h.startswith(("mailto:", "#")) and h not in allowed and not h.startswith("bank.css?")})
     if unexpected:
         problems.append(f"{name}: unexpected href values: {unexpected}")
     for link in rules["links"]:
@@ -464,14 +464,21 @@ def check_landing() -> list[str]:
         'https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn',
         'data-screen="devicesRouter"', 'data-screen="tvConnected"', 'iPhone и iPad · App Store', 'Скоро в App Store', 'Как установить:',
         'PlaVER', '10 000 ₽', 'class="site-footer"',
+        'id="purchase-dialog"', 'id="purchase-form"', 'type="email"', 'name="email"', 'required',
+        'id="purchase-status"', 'Оплата пока недоступна', 'class="btn btn-primary price-buy"',
     ]
     for marker in required:
         if marker not in text:
             problems.append(f"{name}: missing marker {marker}")
+    if text.count('class="btn btn-primary price-buy"') != 3:
+        problems.append(f"{name}: each of the three tariffs needs a buy button")
     for path in ["landing.js", "landing.css", "vendor/three.module.min.js", "vendor/fonts/inter-cyrillic-wght-normal.woff2", "vendor/fonts/inter-latin-wght-normal.woff2"]:
         if not (BASE / path).is_file() or (BASE / path).stat().st_size == 0:
             problems.append(f"{name}: missing runtime dependency: {path}")
     js = (BASE / "landing.js").read_text(encoding="utf-8")
+    for secret in ("X-MerchantId", "X-Secret", "X-Merchant-Id"):
+        if secret in text or secret in js:
+            problems.append(f"{name}: payment credentials must not be present in the public site")
     for source in re.findall(r"src: '([^']+)'", js) + re.findall(r"'(assets/screen-[^']+\.png)'", js):
         if not (BASE / source.split("?", 1)[0]).is_file():
             problems.append(f"{name}: missing JS image: {source}")

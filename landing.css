@@ -292,6 +292,8 @@ body.light-theme .slide-text {
   background: #ECEDF5;
 }
 
+body.light-theme #scene { z-index: 1; }
+
 .slide-inner {
   width: 100%;
   max-width: 1320px;
@@ -366,6 +368,64 @@ h2 { font-size: clamp(28px, 3.1vw, 44px); line-height: 1.1; margin-bottom: 14px;
 .btn-tonal { background: var(--tint-primary); color: var(--on-primary-container); }
 
 .btn-tonal:hover { background: var(--tint-primary-strong); }
+
+.price-buy { width: 100%; height: 42px; margin-top: 14px; padding: 0 14px; border: 0; font-family: inherit; font-size: 14px; cursor: pointer; }
+
+.price-buy:hover { background: #8d70ff; }
+
+.price-buy:focus-visible, .purchase-submit:focus-visible, .purchase-close:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+.purchase-dialog {
+  position: relative;
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 28px;
+  color: var(--on-surface);
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+}
+
+.purchase-dialog::backdrop { background: rgba(5, 7, 12, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+.purchase-dialog h2 { margin: 0 0 8px; font-size: 26px; line-height: 1.15; }
+
+.purchase-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--on-surface-variant); background: var(--surface-container); font-family: inherit; font-size: 24px; font-weight: 500; line-height: 1; cursor: pointer; }
+
+.purchase-close:hover { color: var(--on-surface); }
+
+.purchase-kicker { margin: 0 0 10px; color: var(--on-primary-container); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+.purchase-summary { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 18px 0 10px; padding: 16px; border: 1px solid var(--outline-variant); border-radius: var(--radius-md); background: var(--surface-container); }
+
+.purchase-plan { font-size: 16px; font-weight: 600; }
+
+.purchase-price { font-size: 32px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
+
+.purchase-note { margin: 0; color: var(--on-surface-variant); font-size: 12.5px; line-height: 1.45; }
+
+.purchase-form { display: grid; gap: 8px; margin-top: 20px; }
+
+.purchase-label { color: var(--on-surface); font-size: 13px; font-weight: 600; }
+
+.purchase-required { color: var(--primary); }
+
+.purchase-input { width: 100%; height: 46px; padding: 0 14px; border: 1px solid var(--outline); border-radius: 12px; color: var(--on-surface); background: var(--surface-container); font: inherit; font-size: 15px; }
+
+.purchase-input::placeholder { color: var(--inactive); }
+
+.purchase-input:focus { outline: 2px solid var(--primary); outline-offset: 2px; border-color: var(--primary); }
+
+.purchase-hint { margin: 0; color: var(--on-surface-variant); font-size: 12px; line-height: 1.4; }
+
+.purchase-submit { width: 100%; height: 46px; margin-top: 8px; border: 0; font-family: inherit; font-size: 15px; cursor: pointer; }
+
+.purchase-status { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--primary); border-radius: 12px; color: var(--on-surface); background: var(--tint-primary); font-size: 13px; line-height: 1.45; }
+
+.purchase-status[hidden] { display: none; }
 
 .stat-row {
   display: grid;
@@ -717,10 +777,15 @@ body.light-theme .price-card-featured { background: #E2DDFF; }
   #pricing .section-intro { margin-bottom: 8px; font-size: 13px; }
   #pricing .chip { margin-bottom: 6px; }
   #pricing h2 { margin-bottom: 8px; }
-  #pricing .footnote { margin-top: 10px; }
+  #pricing .footnote { margin-top: 8px; font-size: 11px; }
   #pricing .price-card { padding: 10px 14px; }
   #pricing .price-card h3 { font-size: 13px; }
   #pricing .price-card strong { font-size: 23px; }
+  .price-card > span, .price-card p { display: none; }
+  .price-buy { grid-column: 1 / -1; height: 36px; margin-top: 8px; font-size: 13px; }
+  .purchase-dialog { width: min(460px, calc(100vw - 24px)); padding: 22px; }
+  .purchase-dialog h2 { font-size: 23px; }
+  .purchase-price { font-size: 28px; }
   .dcard { grid-template-columns: 26px minmax(0, 1fr); grid-template-areas: "icon body" "action action"; column-gap: 10px; padding: 10px 12px; }
   .dcard-icon { width: 26px; height: 26px; border-radius: 8px; }
   .dcard-icon svg { width: 15px; height: 15px; }

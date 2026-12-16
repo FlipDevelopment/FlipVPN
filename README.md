@@ -61,6 +61,16 @@ legal sets use neutral connection wording; screenshots that showed the app's old
 document buttons and the temporary `PlaVER` verification word; the same word is in the legal and bank page footers.
 Remove `PlaVER` after the bank registers the cashier and update `check.py`. The site has no balance top-up.
 
+The purchase path starts at the three tariff cards: each has a `Купить` button that opens the checkout dialog with
+the chosen tariff, its concrete price, a required e-mail field and `Оплатить`. `bank/prices.html` deep-links to the
+same dialog for each plan through `../index.html?plan=1m#pricing` (and `6m`/`12m`). Following the bank's moderation
+cheat sheet and the Platega API docs, the current flow is deliberately a stub: no Platega API call is made, no real
+transaction is performed, and no merchant credentials (`X-MerchantId`/`X-Secret`) are placed in the client. A valid
+submit shows the temporary payment-unavailable message. The required e-mail is the receipt and chargeback contact;
+the stub does not send or store it. When Platega is connected, create the payment link on a server, keep the
+merchant credentials there, and redirect the user to the returned payment URL. `check.py` requires the dialog, the
+required e-mail form and the three buy buttons, and rejects merchant credential names in the landing.
+
 ## What Google Play requires
 
 - An active public URL starting with `https://` and a valid SSL certificate.

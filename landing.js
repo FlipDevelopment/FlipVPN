@@ -62,6 +62,11 @@ const SLIDE_COOLDOWN_MS = 1300;
 const SLIDE_LOCK_MS = 1100;
 const WHEEL_THRESHOLD = 48;
 
+function purchaseDialogIsOpen() {
+  const dialog = document.getElementById('purchase-dialog');
+  return Boolean(dialog && dialog.open);
+}
+
 function slideIndexForHash() {
   const target = window.location.hash.slice(1);
   if (!target) return null;
@@ -128,6 +133,7 @@ function applySlideState() {
 }
 
 function goTo(next) {
+  if (purchaseDialogIsOpen()) return;
   const clamped = Math.max(0, Math.min(slideCount - 1, next));
   if (clamped === index || locked) return;
   const previous = index;
@@ -173,7 +179,7 @@ function bindNavigation() {
   window.addEventListener(
     'wheel',
     (event) => {
-      if (event.ctrlKey) return;
+      if (event.ctrlKey || purchaseDialogIsOpen()) return;
       const now = performance.now();
       if (now < wheelCooldownUntil || locked) return;
       const direction = event.deltaY > 0 ? 1 : event.deltaY < 0 ? -1 : 0;
@@ -198,7 +204,7 @@ function bindNavigation() {
   let touchStartY = null;
   let touchMoved = false;
   window.addEventListener('touchstart', (event) => {
-    if (locked) {
+    if (locked || purchaseDialogIsOpen()) {
       touchStartY = null;
       return;
     }
@@ -206,7 +212,7 @@ function bindNavigation() {
     touchMoved = false;
   }, { passive: true });
   window.addEventListener('touchmove', (event) => {
-    if (touchStartY === null || touchMoved) return;
+    if (touchStartY === null || touchMoved || purchaseDialogIsOpen()) return;
     const delta = touchStartY - event.touches[0].clientY;
     if (Math.abs(delta) > 46) {
       touchMoved = true;
@@ -219,6 +225,7 @@ function bindNavigation() {
   }, { passive: true });
 
   window.addEventListener('keydown', (event) => {
+    if (purchaseDialogIsOpen()) return;
     if (event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' ') goTo(index + 1);
     else if (event.key === 'ArrowUp' || event.key === 'PageUp') goTo(index - 1);
     else if (event.key === 'Home') goTo(0);
@@ -1164,4 +1171,47 @@ if (renderer) {
     renderer.setAnimationLoop(document.hidden ? null : tick);
     if (!document.hidden) clock.getDelta();
   });
+}
+
+const purchaseDialog = document.getElementById('purchase-dialog');
+if (purchaseDialog) {
+  const purchaseForm = document.getElementById('purchase-form');
+  const purchaseEmail = document.getElementById('purchase-email');
+  const purchaseClose = document.getElementById('purchase-close');
+  const purchasePlan = document.getElementById('purchase-plan');
+  const purchasePrice = document.getElementById('purchase-price');
+  const purchaseStatus = document.getElementById('purchase-status');
+
+  function openPurchase(button) {
+    purchasePlan.textContent = button.dataset.title;
+    purchasePrice.textContent = button.dataset.price;
+    purchaseDialog.dataset.plan = button.dataset.plan;
+    purchaseDialog.dataset.price = button.dataset.price;
+    purchaseForm.reset();
+    purchaseStatus.hidden = true;
+    purchaseDialog.showModal();
+    window.requestAnimationFrame(() => purchaseEmail.focus());
+  }
+
+  document.querySelectorAll('.price-buy').forEach((button) => {
+    button.addEventListener('click', () => openPurchase(button));
+  });
+
+  purchaseClose.addEventListener('click', () => purchaseDialog.close());
+
+  purchaseDialog.addEventListener('click', (event) => {
+    if (event.target === purchaseDialog) purchaseDialog.close();
+  });
+
+  purchaseForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!purchaseForm.reportValidity()) return;
+    purchaseStatus.hidden = false;
+  });
+
+  const requestedPlan = new URLSearchParams(window.location.search).get('plan');
+  if (requestedPlan) {
+    const planButton = document.querySelector(`.price-buy[data-plan="${requestedPlan}"]`);
+    if (planButton) window.requestAnimationFrame(() => openPurchase(planButton));
+  }
 }
