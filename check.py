@@ -89,7 +89,6 @@ BANK_PAGES = {
         "links": ["privacy.html", "terms.html", "prices.html", "contacts.html", "../index.html"],
         "required": [
             "249 ₽", "1 199 ₽", "1 990 ₽", "310259662528",
-            "40802810700003920888", "АО «ТБанк»", "044525974", "30101810145250000974",
             "платёжной системы", "payment system",
         ],
     },
@@ -162,8 +161,7 @@ BANK_PAGES = {
         "sections": ["Поддержка", "Реквизиты", "Документы", "Support", "Requisites", "Documents"],
         "links": ["index.html", "privacy.html", "terms.html", "prices.html", "../index.html"],
         "required": [
-            "310259662528", "40802810700003920888", "АО «ТБанк»", "044525974", "30101810145250000974",
-            "notifications.ru.com@gmail.com",
+            "310259662528", "notifications.ru.com@gmail.com",
         ],
     },
 }
@@ -176,6 +174,16 @@ BANK_OMITTED_CLAIMS = (
     "up to 5 devices",
     "whitelist bypass",
     "no account",
+)
+BANK_UNPUBLISHED_REQUISITES = (
+    "<td>Settlement account</td>",
+    "<td>Bank</td>",
+    "<td>BIK</td>",
+    "<td>Correspondent account</td>",
+    "<td>Расчётный счёт</td>",
+    "<td>Банк</td>",
+    "<td>БИК</td>",
+    "<td>Корреспондентский счёт</td>",
 )
 
 DOWNLOAD = {
@@ -369,6 +377,11 @@ def check_bank_page(name: str, rules: dict) -> list[str]:
     for phrase in BANK_OMITTED_CLAIMS:
         if phrase in lowered:
             problems.append(f"{name}: removed feature claim is present: {phrase}")
+    for phrase in BANK_UNPUBLISHED_REQUISITES:
+        if phrase in text:
+            problems.append(f"{name}: bank requisites must not be published: {phrase}")
+    if re.search(r"(?<![0-9])[0-9]{20}(?![0-9])", text):
+        problems.append(f"{name}: a 20-digit bank account must not be published")
     radios = re.findall(r'<input[^>]*type="radio"[^>]*id="(lang-[a-z]{2})"[^>]*>', text)
     if sorted(radios) != ["lang-en", "lang-ru"]:
         problems.append(f"{name}: language radio inputs are wrong: {radios}")

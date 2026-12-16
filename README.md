@@ -38,15 +38,16 @@ leftovers.
 `bank/` holds the separate document set for the bank and for paid subscriptions. It does not replace the Google Play
 pages, which remain for the app.
 
-- `bank/index.html` — entry page with the document list, price summary, copy and the operator's bank details;
+- `bank/index.html` — entry page with the document list, price summary and the operator's name, INN and e-mail;
 - `bank/privacy.html` — privacy policy for the website and payments;
 - `bank/terms.html` — user agreement, including subscription payment and refunds;
 - `bank/prices.html` — current plans and what they include;
-- `bank/contacts.html` — support e-mail and full bank details.
+- `bank/contacts.html` — support e-mail and the operator's name and INN.
 
 The bank pages default to Russian with an English switch and share `bank/bank.css`; they use no JavaScript and the CSP
 allows only the local stylesheet and images. The operator is individual entrepreneur Moseevskiy Egor Alekseevich,
-INN 310259662528; full bank details are on `bank/contacts.html`. The prices are 249 ₽ for 1 month, 1 199 ₽ for
+INN 310259662528; the operator's name, INN and support e-mail are on `bank/contacts.html`. The settlement account, bank,
+BIK and correspondent account are deliberately not published on the site and are provided to the bank with the application. The prices are 249 ₽ for 1 month, 1 199 ₽ for
 6 months and 1 990 ₽ for 12 months, one-off payment without auto-renewal; payment on the website or in the app
 redirects to the payment system page. The bank set intentionally does not repeat the landing benefit line
 «До 5 устройств · обход белых списков · без аккаунта»; `check.py` rejects those claims in the bank pages. The app `terms.html` is version 1.1 and references this set for paid
