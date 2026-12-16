@@ -61,6 +61,7 @@ th { background: var(--soft); font-weight: 700; }
 code { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); padding: 2px 5px; border-radius: 4px; }
 .note { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
 .doc-nav { margin: 14px 0 0; font-size: 14px; }
+.code { color: var(--muted); margin-top: 10px; font-size: 12px; letter-spacing: 0.12em; }
 ul.doc-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
 ul.doc-list li { margin: 0; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
 ul.doc-list a { font-weight: 700; }

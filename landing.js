@@ -14,21 +14,19 @@ const FLOOR_Y = -2.7;
 const BEVEL = 0.022;
 
 const SCREENS = {
-  hero: { src: 'assets/screen-hero-on.png', aura: COLOR_PRIMARY },
+  hero: { src: 'assets/screen-hero-on.png?v=20261216-1', aura: COLOR_PRIMARY },
   heroOff: { src: 'assets/screen-off.png', aura: COLOR_MUTED },
   heroOffLight: { src: 'assets/screen-off-light.png', aura: COLOR_CYAN },
-  heroConnecting: { src: 'assets/screen-hero-connecting.png', aura: COLOR_AMBER },
-  heroConnectingLight: { src: 'assets/screen-hero-connecting-light.png', aura: COLOR_AMBER },
-  heroOn: { src: 'assets/screen-hero-on.png', aura: COLOR_PRIMARY },
-  heroOnLight: { src: 'assets/screen-hero-on-light.png', aura: COLOR_CYAN },
-  on: { src: 'assets/screen-on.png', aura: COLOR_PRIMARY },
+  heroConnecting: { src: 'assets/screen-connecting.png', aura: COLOR_AMBER },
+  heroConnectingLight: { src: 'assets/screen-connecting-light.png', aura: COLOR_AMBER },
+  heroOn: { src: 'assets/screen-hero-on.png?v=20261216-1', aura: COLOR_PRIMARY },
+  heroOnLight: { src: 'assets/screen-hero-on-light.png?v=20261216-1', aura: COLOR_CYAN },
+  on: { src: 'assets/screen-on.png?v=20261216-1', aura: COLOR_PRIMARY },
   connecting: { src: 'assets/screen-connecting.png', aura: COLOR_AMBER },
   off: { src: 'assets/screen-off.png', aura: COLOR_MUTED },
-  onLight: { src: 'assets/screen-hero-on-light.png', aura: COLOR_CYAN },
+  onLight: { src: 'assets/screen-hero-on-light.png?v=20261216-1', aura: COLOR_CYAN },
   offLight: { src: 'assets/screen-off-light.png', aura: COLOR_CYAN },
   connectingLight: { src: 'assets/screen-connecting-light.png', aura: COLOR_CYAN },
-  split: { src: 'assets/screen-split.png', aura: COLOR_PRIMARY },
-  splitLight: { src: 'assets/screen-split-light.png', aura: COLOR_CYAN },
   profile: { src: 'assets/screen-profile.png?v=20261215-3', aura: COLOR_CYAN },
   profileLight: { src: 'assets/screen-profile-light.png?v=20261215-3', aura: COLOR_CYAN },
   devices: { src: 'assets/screen-devices.png', aura: COLOR_PRIMARY },
@@ -36,11 +34,11 @@ const SCREENS = {
   devicesRouter: { src: 'assets/screen-devices-router.png?v=20261215-6', aura: COLOR_PRIMARY },
   devicesRouterLight: { src: 'assets/screen-devices-router-light.png?v=20261215-6', aura: COLOR_CYAN },
   tablet: { src: 'assets/tv-android.png', aura: COLOR_CYAN },
-  tabletLight: { src: 'assets/tv-android-light.png', aura: COLOR_CYAN },
+  tabletLight: { src: 'assets/tv-android-light.png?v=20261216-1', aura: COLOR_CYAN },
   tv: { src: 'assets/tv-android.png', aura: COLOR_PRIMARY },
-  tvLight: { src: 'assets/tv-android-light.png', aura: COLOR_CYAN },
-  tvConnected: { src: 'assets/tv-connected.png?v=20261215-7', aura: COLOR_PRIMARY },
-  tvConnectedLight: { src: 'assets/tv-connected-light.png?v=20261215-7', aura: COLOR_CYAN },
+  tvLight: { src: 'assets/tv-android-light.png?v=20261216-1', aura: COLOR_CYAN },
+  tvConnected: { src: 'assets/tv-connected.png?v=20261216-1', aura: COLOR_PRIMARY },
+  tvConnectedLight: { src: 'assets/tv-connected-light.png?v=20261216-1', aura: COLOR_CYAN },
 };
 
 const CYCLE_TYPES = [['phone', 'off'], ['tablet', 'tablet'], ['tv', 'tv']];
@@ -600,10 +598,10 @@ if (renderer) {
   const heroImagePaths = {
     heroOff: 'assets/screen-off.png',
     heroOffLight: 'assets/screen-off-light.png',
-    heroConnecting: 'assets/screen-hero-connecting.png',
-    heroConnectingLight: 'assets/screen-hero-connecting-light.png',
-    heroOn: 'assets/screen-hero-on.png',
-    heroOnLight: 'assets/screen-hero-on-light.png',
+    heroConnecting: 'assets/screen-connecting.png',
+    heroConnectingLight: 'assets/screen-connecting-light.png',
+    heroOn: 'assets/screen-hero-on.png?v=20261216-1',
+    heroOnLight: 'assets/screen-hero-on-light.png?v=20261216-1',
   };
   Object.entries(heroImagePaths).forEach(([key, src]) => {
     const image = new Image();

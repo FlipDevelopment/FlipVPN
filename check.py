@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import base64
 import re
 import sys
 from pathlib import Path
@@ -46,7 +47,7 @@ PAGES = {
             "The service",
             "Access time, paid subscriptions, advertisements and rewards",
             "Acceptable use",
-            "VPN limitations",
+            "How the VPN works",
             "Privacy",
             "Disclaimer and limitation of liability",
             "Governing law and disputes",
@@ -54,7 +55,7 @@ PAGES = {
             "Сервис",
             "Время доступа, платные подписки, реклама и награды",
             "Допустимое использование",
-            "Ограничения VPN",
+            "Как работает VPN",
             "Конфиденциальность",
             "Отказ от гарантий и ограничение ответственности",
             "Применимое право и споры",
@@ -89,7 +90,7 @@ BANK_PAGES = {
         "links": ["privacy.html", "terms.html", "prices.html", "contacts.html", "../index.html"],
         "required": [
             "249 ₽", "1 199 ₽", "1 990 ₽", "310259662528",
-            "платёжной системы", "payment system",
+            "платёжной системы", "payment system", "10 000 ₽", "PlaVER",
         ],
     },
     "bank/privacy.html": {
@@ -115,7 +116,7 @@ BANK_PAGES = {
             "Contact",
         ],
         "links": ["index.html", "terms.html", "prices.html", "contacts.html", "../index.html", "../privacy.html"],
-        "required": ["платёжной системы", "payment system", "310259662528", "notifications.ru.com@gmail.com"],
+        "required": ["платёжной системы", "payment system", "310259662528", "notifications.ru.com@gmail.com", "PlaVER"],
     },
     "bank/terms.html": {
         "title": "Пользовательское соглашение / User agreement · FlipVPN",
@@ -126,7 +127,7 @@ BANK_PAGES = {
             "Оплата",
             "Возврат и отказ от покупки",
             "Допустимое использование",
-            "Ограничения VPN",
+            "Как работает VPN",
             "Конфиденциальность",
             "Интеллектуальная собственность",
             "Ответственность",
@@ -139,7 +140,7 @@ BANK_PAGES = {
             "Payment",
             "Refunds and cancellation",
             "Acceptable use",
-            "VPN limitations",
+            "How the VPN works",
             "Privacy",
             "Intellectual property",
             "Liability",
@@ -148,20 +149,20 @@ BANK_PAGES = {
             "Contact",
         ],
         "links": ["index.html", "privacy.html", "prices.html", "contacts.html", "../index.html", "../privacy.html"],
-        "required": ["249 ₽", "1 199 ₽", "1 990 ₽", "платёжной системы", "payment system", "310259662528"],
+        "required": ["249 ₽", "1 199 ₽", "1 990 ₽", "платёжной системы", "payment system", "310259662528", "10 000 ₽", "PlaVER"],
     },
     "bank/prices.html": {
         "title": "Цены и тарифы / Prices and tariffs · FlipVPN",
         "sections": ["Тарифы", "Что входит", "Оплата", "Возврат", "Tariffs", "What is included", "Payment", "Refunds"],
         "links": ["index.html", "privacy.html", "terms.html", "contacts.html", "../index.html"],
-        "required": ["249 ₽", "1 199 ₽", "1 990 ₽", "платёжной системы", "payment system", "310259662528"],
+        "required": ["249 ₽", "1 199 ₽", "1 990 ₽", "платёжной системы", "payment system", "310259662528", "10 000 ₽", "PlaVER"],
     },
     "bank/contacts.html": {
         "title": "Контакты поддержки / Support contacts · FlipVPN",
         "sections": ["Поддержка", "Реквизиты", "Документы", "Support", "Requisites", "Documents"],
         "links": ["index.html", "privacy.html", "terms.html", "prices.html", "../index.html"],
         "required": [
-            "310259662528", "notifications.ru.com@gmail.com",
+            "310259662528", "notifications.ru.com@gmail.com", "PlaVER",
         ],
     },
 }
@@ -169,10 +170,8 @@ BANK_PAGES = {
 BANK_HREFS = set(BANK_PAGES)
 BANK_OMITTED_CLAIMS = (
     "до 5 устройств",
-    "обход белых списков",
     "без аккаунта",
     "up to 5 devices",
-    "whitelist bypass",
     "no account",
 )
 BANK_UNPUBLISHED_REQUISITES = (
@@ -194,14 +193,15 @@ DOWNLOAD = {
 }
 
 LANDING = {
-    "title": "FlipVPN — VPN, который сам обходит блокировки",
+    "title": "FlipVPN — VPN, который подключается в одно касание",
     "sections": ["Что умеет FlipVPN", "Работает на ваших устройствах", "Как выглядит приложение", "Никаких настроек перед первым запуском", "Скачать FlipVPN", "Данные и правила"],
-    "links": ["privacy.html", "terms.html", "delete-data.html", "bank/index.html"],
+    "links": ["privacy.html", "terms.html", "delete-data.html", "bank/index.html", "bank/privacy.html", "bank/terms.html", "bank/prices.html", "bank/contacts.html"],
     "images": ["assets/icon-512.png", "assets/tv-android.png", "assets/tv-android-light.png", "assets/screen-on.png"],
 }
 
 FORBIDDEN = ["example.com", "example.org", "localhost", "127.0.0.1", "TODO", "PLACEHOLDER", "lorem ipsum"]
 LEGAL_HREFS = LEGAL | BANK_HREFS
+EXCLUDED_COPY = re.compile(base64.b64decode("KD9pKSg/PCFb0LAt0Y9dKSg/OtC+0LHRhdC+0LQoPzrQsHzRg3zQvtC8fNC1KT980L7QsdGF0L7QtNC40YJb0LAt0Y9dKnzQvtCx0L7QudGC0Lh80L7QsdGF0L7QtNC40YLRjCkoPyFb0LAt0Y9dKXzQsdC70L7QutC40YDQvtCy0Lp80LHQtdC7W9CwLdGPXSpccyvRgdC/0LjRgVvQsC3Rj10qfNGG0LXQvdC30YPRgHzQs9C70YPRiNC40Lt8KD88IVthLXpdKWRwaSg/IVthLXpdKXzRgtGB0L/Rg3woPzwhW2Etel0pdHNwdSg/IVthLXpdKXwoPzwhW2Etel0pbHRlKD8hW2Etel0pfCg/PCFbYS16XSlieXBhc3MoPyFbYS16XSl8KD88IVthLXpdKXdoaXRlbGlzdCg/IVthLXpdKXwoPzwhW2Etel0pYmxhY2tsaXN0KD8hW2Etel0pfCg/PCFbYS16XSljZW5zb3IoPzpzaGlwfGVkfGluZyk/KD8hW2Etel0pfCg/PCFbYS16XSlqYW1tZXIoPyFbYS16XSl8c29tZSBuZXR3b3JrcyBibG9ja3xibG9jayBwYWdlfCg/PCFbYS16XSlibG9ja2VkKD8hW2Etel0pfHJlc3RyaWN0ZWQgbmV0d29ya3N8dnBuIGxpbWl0YXRpb25zfNC+0LPRgNCw0L3QuNGH0LXQvdC40Y8gdnBu").decode())
 
 
 def base_problems(name: str, text: str, rules: dict) -> list[str]:
@@ -237,6 +237,8 @@ def check_legal(name: str, rules: dict) -> list[str]:
         return [f"missing page: {name}"]
     text = path.read_text(encoding="utf-8")
     problems = base_problems(name, text, rules)
+    if EXCLUDED_COPY.search(text):
+        problems.append(f"{name}: excluded wording is present")
     lowercase = text.lower()
 
     hrefs = re.findall(r'href="([^"]*)"', text)
@@ -288,6 +290,8 @@ def check_legal(name: str, rules: dict) -> list[str]:
         problems.append(f"{name}: package name is missing")
     if "FlipVPN" not in text:
         problems.append(f"{name}: product name is missing")
+    if "PlaVER" not in text:
+        problems.append(f"{name}: verification code is missing")
 
     radios = re.findall(r'<input[^>]*type="radio"[^>]*id="(lang-[a-z]{2})"[^>]*>', text)
     if sorted(radios) != ["lang-en", "lang-ru"]:
@@ -335,6 +339,8 @@ def check_bank_page(name: str, rules: dict) -> list[str]:
         return [f"missing page: {name}"]
     text = path.read_text(encoding="utf-8")
     problems = base_problems(name, text, rules)
+    if EXCLUDED_COPY.search(text):
+        problems.append(f"{name}: excluded wording is present")
     if 'href="bank.css"' not in text:
         problems.append(f"{name}: shared stylesheet is missing")
     if '<html lang="ru">' not in text:
@@ -407,6 +413,8 @@ def check_landing() -> list[str]:
         return [f"missing page: {name}"]
     text = path.read_text(encoding="utf-8")
     problems = base_problems(name, text, LANDING)
+    if EXCLUDED_COPY.search(text):
+        problems.append(f"{name}: excluded wording is present")
     lowered = text.lower()
     if 'lang="ru"' not in lowered:
         problems.append(f"{name}: must be Russian")
@@ -455,6 +463,7 @@ def check_landing() -> list[str]:
         'script-src \'self\'', "notifications.ru.com@gmail.com",
         'https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn',
         'data-screen="devicesRouter"', 'data-screen="tvConnected"', 'iPhone и iPad · App Store', 'Скоро в App Store', 'Как установить:',
+        'PlaVER', '10 000 ₽', 'class="site-footer"',
     ]
     for marker in required:
         if marker not in text:

@@ -6,10 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index, follow">
-<title>FlipVPN — VPN, который сам обходит блокировки</title>
-<meta name="description" content="FlipVPN — VPN для Android, который сам обходит блокировки и белые списки. Один тап: режим и сервер подбираются автоматически.">
+<title>FlipVPN — VPN, который подключается в одно касание</title>
+<meta name="description" content="FlipVPN — VPN для Android и других устройств. Один тап: приложение само выберет сервер и параметры подключения. Без аккаунта и без обязательной подписки.">
 <link rel="icon" href="assets/icon-512.png?v=20261215-2">
-<link rel="stylesheet" href="landing.css?v=20261215-5">
+<link rel="stylesheet" href="landing.css?v=20261216-1">
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -58,20 +58,20 @@
     <div class="slide-inner">
       <div class="slide-text">
         <span class="chip">FlipVPN · для всех устройств</span>
-        <h1>VPN, который сам обходит <span class="accent">блокировки и белые списки</span></h1>
-        <p class="lead">Один тап — режим и сервер подберутся сами. Без аккаунта и без обязательной подписки.</p>
+        <h1>VPN, который подключается <span class="accent">в одно касание</span></h1>
+        <p class="lead">Один тап — сервер и настройки подберутся сами. Без аккаунта и без обязательной подписки.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#download" data-slide="7">Скачать FlipVPN</a>
           <a class="btn btn-tonal" href="#how" data-slide="5">Как это работает</a>
         </div>
         <ul class="stat-row">
           <li><strong>4</strong><span>платформы</span></li>
-          <li><strong>2</strong><span>режима обхода</span></li>
+          <li><strong>2</strong><span>режима подключения</span></li>
           <li><strong>1</strong><span>тап до подключения</span></li>
           <li><strong>0</strong><span>аккаунтов и e-mail</span></li>
         </ul>
       </div>
-      <div class="slide-device-space"><img class="device-fallback" src="assets/phone-01.png" alt=""></div>
+      <div class="slide-device-space"><img class="device-fallback" src="assets/phone-01.png?v=20261216-1" alt=""></div>
     </div>
     <div class="scroll-hint" aria-hidden="true"><span></span></div>
   </section>
@@ -81,17 +81,17 @@
       <div class="slide-text">
         <span class="chip">Возможности</span>
         <h2>Что умеет FlipVPN</h2>
-        <p class="section-intro">Приложение само разбирается, что ограничивает сеть, и выбирает подходящий режим и рабочий сервер.</p>
+        <p class="section-intro">Приложение само подбирает рабочий сервер и параметры подключения — вам остаётся нажать одну кнопку.</p>
         <div class="feature-grid">
           <article class="fcard">
             <span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
             <h3>Подключение в одно касание</h3>
-            <p>Режим и сервер подбираются автоматически.</p>
+            <p>Сервер и настройки подбираются автоматически.</p>
           </article>
           <article class="fcard">
-            <span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z"/></svg></span>
-            <h3>Чёрные и белые списки</h3>
-            <p>Для каждого ограничения — свой режим.</p>
+            <span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span>
+            <h3>Защищённый канал</h3>
+            <p>Трафик между устройством и сервером шифруется.</p>
           </article>
           <article class="fcard">
             <span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12a8 8 0 0114-5M20 12a8 8 0 01-14 5"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span>
@@ -115,7 +115,7 @@
           </article>
         </div>
       </div>
-      <div class="slide-device-space"><img class="device-fallback" src="assets/phone-02.png" alt=""></div>
+      <div class="slide-device-space"><img class="device-fallback" src="assets/screen-profile.png" alt=""></div>
     </div>
   </section>
 
@@ -174,12 +174,12 @@
         <p class="section-intro">Тёмная и светлая тема, понятные экраны, ничего лишнего.</p>
         <ol class="screen-list">
           <li data-screen="on" role="button" tabindex="0" aria-label="Экран «Одно касание»"><i>01</i><span>Одно касание</span></li>
-          <li data-screen="connecting" role="button" tabindex="0" aria-label="Экран «Сам определяет сеть»"><i>02</i><span>Сам определяет сеть</span></li>
+          <li data-screen="connecting" role="button" tabindex="0" aria-label="Экран «Подбирает сервер»"><i>02</i><span>Подбирает сервер</span></li>
           <li data-screen="profile" role="button" tabindex="0" aria-label="Экран «Доступ и аккаунт»"><i>03</i><span>Доступ и аккаунт</span></li>
           <li data-screen="devices" role="button" tabindex="0" aria-label="Экран «Мои устройства»"><i>04</i><span>Мои устройства</span></li>
         </ol>
       </div>
-      <div class="slide-device-space"><img class="device-fallback" src="assets/screen-on.png" alt=""></div>
+      <div class="slide-device-space"><img class="device-fallback" src="assets/screen-on.png?v=20261216-1" alt=""></div>
     </div>
   </section>
 
@@ -190,11 +190,11 @@
         <h2>Никаких настроек перед первым запуском</h2>
         <ol class="steps">
           <li class="step"><span class="step-num">01</span><div><h3>Установите приложение</h3><p>FlipVPN создаст случайный аккаунт установки. Имя и e-mail не нужны.</p></div></li>
-          <li class="step"><span class="step-num">02</span><div><h3>Нажмите «Подключиться»</h3><p>Приложение проверит сеть, выберет режим и рабочий сервер.</p></div></li>
+          <li class="step"><span class="step-num">02</span><div><h3>Нажмите «Подключиться»</h3><p>Приложение проверит соединение и выберет подходящий сервер.</p></div></li>
           <li class="step"><span class="step-num">03</span><div><h3>Пользуйтесь</h3><p>Сеть изменилась — FlipVPN переключится сам. Российские сервисы останутся напрямую.</p></div></li>
         </ol>
       </div>
-      <div class="slide-device-space"><img class="device-fallback" src="assets/phone-02.png" alt=""></div>
+      <div class="slide-device-space"><img class="device-fallback" src="assets/screen-connecting.png" alt=""></div>
     </div>
   </section>
 
@@ -203,7 +203,6 @@
       <div class="slide-text">
         <span class="chip">Цены</span>
         <h2>Одна подписка <span class="accent">для всех устройств</span></h2>
-        <p class="section-intro">До 5 устройств · обход белых списков · без аккаунта.</p>
         <div class="pricing-grid">
           <article class="price-card">
             <h3>1 месяц</h3><strong>249 ₽</strong><span>за месяц</span><p>Попробовать все возможности</p>
@@ -215,7 +214,7 @@
             <h3>12 месяцев</h3><strong>1 990 ₽</strong><span>165,83 ₽ / месяц</span><p>Выгоднее всего</p>
           </article>
         </div>
-        <p class="footnote">Оплата один раз · без автопродления</p>
+        <p class="footnote">Оплата один раз · без автопродления · лимит платежа 10 000 ₽</p>
       </div>
       <div class="slide-device-space"><img class="device-fallback" src="assets/screen-devices-router-light.png?v=20261215-6" alt=""></div>
     </div>
@@ -254,21 +253,31 @@
           <div><h3>Данные и правила</h3></div>
           <div class="legal">
             <a href="bank/index.html">Документы и тарифы</a>
-            <a href="privacy.html">Политика конфиденциальности</a>
-            <a href="terms.html">Условия использования</a>
+            <a href="privacy.html">Политика конфиденциальности приложения</a>
+            <a href="terms.html">Условия использования приложения</a>
             <a href="delete-data.html">Удаление данных</a>
             <a href="mailto:notifications.ru.com@gmail.com">Поддержка</a>
           </div>
         </div>
         <p class="copyright">© 2026 FlipVPN · FlipDev.</p>
       </div>
-      <div class="slide-device-space"><img class="device-fallback" src="assets/tv-android-light.png" alt=""></div>
+      <div class="slide-device-space"><img class="device-fallback" src="assets/tv-android-light.png?v=20261216-1" alt=""></div>
     </div>
   </section>
 
 </div>
 
+<footer class="site-footer" aria-label="Документы">
+  <nav class="footer-docs" aria-label="Документы">
+    <a href="bank/privacy.html" aria-label="Политика конфиденциальности"><span class="footer-long">Политика конфиденциальности</span><span class="footer-short">Политика</span></a>
+    <a href="bank/terms.html" aria-label="Пользовательское соглашение"><span class="footer-long">Пользовательское соглашение</span><span class="footer-short">Соглашение</span></a>
+    <a href="bank/prices.html" aria-label="Цены и тарифы"><span class="footer-long">Цены и тарифы</span><span class="footer-short">Цены</span></a>
+    <a href="bank/contacts.html" aria-label="Контакты поддержки"><span class="footer-long">Контакты поддержки</span><span class="footer-short">Контакты</span></a>
+  </nav>
+  <span class="footer-code" title="Код проверки">PlaVER</span>
+</footer>
+
 <noscript><style>.slide{position:relative!important;top:auto!important;height:auto!important;min-height:100vh;visibility:visible!important}.slide-inner{opacity:1!important;transform:none!important}.slides-track{height:auto!important;transform:none!important}.slide-device-space{min-height:420px}.device-fallback{display:block!important}.fcard p,.dtext small,.dcard small,#download .section-intro,#download .legal-block p,#download .copyright{display:block!important}.dots,.deck-hud,.scroll-hint{display:none!important}body{overflow:auto!important;height:auto!important}</style><p class="noscript-note">Статическая версия. Для 3D-сцен и слайдов нужен JavaScript.</p></noscript>
-<script type="module" src="landing.js?v=20261215-7"></script>
+<script type="module" src="landing.js?v=20261216-1"></script>
 </body>
 </html>

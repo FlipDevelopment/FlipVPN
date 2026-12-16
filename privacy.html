@@ -137,15 +137,15 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
   <p>You can optionally link the installation to an account through VK, Telegram, MAX or an e-mail code. If you do, we process the provider name, the provider account identifier and display name, the e-mail address you confirm, the linked sign-in methods and the account identifier, so that the same access is available on your other devices. Signing in is optional; the app works without it.</p>
 
   <h3>3.3 Push notifications</h3>
-  <p>If push notifications are available, the app registers a push token with Google Firebase Cloud Messaging or RuStore Push and subscribes to service topics (platform, app version, build). We store that token and its type on our server and use it to deliver service notifications, including new service addresses when the current ones are blocked. You can disable notifications in Android settings; the token is then no longer used for delivery.</p>
+  <p>If push notifications are available, the app registers a push token with Google Firebase Cloud Messaging or RuStore Push and subscribes to service topics (platform, app version, build). We store that token and its type on our server and use it to deliver service notifications, including new service addresses when the current addresses are unavailable. You can disable notifications in Android settings; the token is then no longer used for delivery.</p>
 
   <h3>3.4 Diagnostics and crash reports</h3>
   <ul>
     <li><strong>Crash reports.</strong> On Android the app sends crashes and non-fatal errors to Google Firebase Crashlytics; on iOS and desktop, where error reporting is enabled for the build, to our own error-reporting service (GlitchTip, Sentry protocol). A report can contain the stack trace, app version, device model, operating system version and technical diagnostic data collected at the moment of the error.</li>
     <li><strong>VPN engine reports.</strong> If the VPN engine crashes, the app sends us a report containing a one-way hash of the connection key, the engine call phase, the evidence of the crash, the engine version, the crash time and, when captured, the engine error text.</li>
-    <li><strong>Service counters.</strong> At most once per sync interval, the app sends summarized counters: how many catalog accounts it holds, how many connected since the previous report, how many DNS, IPv6 and volume checks failed, how many service addresses answered correctly or returned a block page, and the index of the configuration source. These are counts and verdicts only. They contain no addresses, links or browsing data.</li>
+    <li><strong>Service counters.</strong> At most once per sync interval, the app sends summarized counters: how many catalog accounts it holds, how many connected since the previous report, how many DNS, IPv6 and volume checks failed, how many service addresses answered correctly or returned an error page, and the index of the configuration source. These are counts and verdicts only. They contain no addresses, links or browsing data.</li>
   </ul>
-  <p>We use diagnostics to find and fix defects, keep the service reachable on restricted networks and improve reliability. These reports are not used for advertising.</p>
+  <p>We use diagnostics to find and fix defects, keep the service reachable under different network conditions and improve reliability. These reports are not used for advertising.</p>
 
   <h3>3.5 Advertising</h3>
   <p>Non-Premium users can watch an optional rewarded advertisement to add VPN time; the app also shows a banner. Advertisements are provided by <strong>Yandex Mobile Ads</strong>. To load and measure an ad and to prevent fraud, the advertising SDK may process your IP address, device identifiers, information about the ad request and interaction, and diagnostic data. The app does not request the Google advertising ID. Ad unit identifiers come from our server. When you finish a rewarded ad, the advertising provider returns a reward signal that we verify and record against the installation so the time is credited once. If you do not want personalized advertising, use the ad privacy settings of your device or of the advertising provider; you can still use the app without watching rewarded ads.</p>
@@ -161,7 +161,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
   <p>FlipVPN does not request precise or approximate location, contacts, camera, microphone, SMS, call logs, calendar, health data or photos. The country shown for a server comes from the server configuration, not from your device’s location.</p>
 
   <h3>3.9 Data stored on your device</h3>
-  <p>The app stores settings, the catalog cache, downloaded connection profiles, own sources, pending reward receipts and a limited local diagnostic history. Sensitive stored values are encrypted with a key derived from the app signing certificate. The connection profile must be decrypted in memory while the tunnel is running.</p>
+  <p>The app stores settings, the catalog cache, downloaded connection profiles, own sources, pending reward receipts and a small local diagnostic history. Sensitive stored values are encrypted with a key derived from the app signing certificate. The connection profile must be decrypted in memory while the tunnel is running.</p>
 
   <h3>3.10 This website</h3>
   <p>This page is a static document. It sets no cookies, runs no analytics or advertising scripts and loads no third-party fonts or images. The web server and its hosting or delivery providers may process request metadata — IP address, requested path, time, user agent — to deliver the page and protect the server. If you write to the support e-mail, your e-mail provider and ours process the message.</p>
@@ -204,7 +204,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
   </ul>
 
   <h2>7. Security</h2>
-  <p>Service requests use HTTPS; service requests are signed by the build key so the server can tell an unmodified FlipVPN build from a modified one; sensitive stored values on the device are encrypted with a key derived from the app signing certificate; server access is limited to what the service needs. No method of transmission or storage is completely secure, and we cannot promise absolute security.</p>
+  <p>Service requests use HTTPS; service requests are signed by the build key so the server can tell an unmodified FlipVPN build from a modified one; sensitive stored values on the device are encrypted with a key derived from the app signing certificate; server access covers only what the service needs. No method of transmission or storage is completely secure, and we cannot promise absolute security.</p>
 
   <h2>8. Your choices and rights</h2>
   <p>You can:</p>
@@ -283,15 +283,15 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
   <p>Установку можно дополнительно привязать к аккаунту через VK, Telegram, MAX или код на e-mail. В этом случае мы обрабатываем название провайдера, идентификатор и отображаемое имя аккаунта провайдера, подтверждённый адрес e-mail, привязанные способы входа и идентификатор аккаунта — чтобы доступ был на всех ваших устройствах. Вход не обязателен: приложение работает и без него.</p>
 
   <h3>3.3 Push-уведомления</h3>
-  <p>Если push-уведомления доступны, приложение регистрирует push-токен в Google Firebase Cloud Messaging или RuStore Push и подписывается на служебные темы (платформа, версия приложения, сборка). Мы храним этот токен и его тип на сервере и используем для служебных уведомлений, в том числе для передачи новых адресов сервиса, когда текущие заблокированы. Уведомления можно отключить в настройках Android — тогда токен больше не используется для доставки.</p>
+  <p>Если push-уведомления доступны, приложение регистрирует push-токен в Google Firebase Cloud Messaging или RuStore Push и подписывается на служебные темы (платформа, версия приложения, сборка). Мы храним этот токен и его тип на сервере и используем для служебных уведомлений, в том числе для передачи новых адресов сервиса, когда текущие адреса недоступны. Уведомления можно отключить в настройках Android — тогда токен больше не используется для доставки.</p>
 
   <h3>3.4 Диагностика и отчёты о сбоях</h3>
   <ul>
     <li><strong>Отчёты о сбоях.</strong> На Android приложение отправляет сбои и некритичные ошибки в Google Firebase Crashlytics, на iOS и desktop, если в сборке включены отчёты об ошибках, — в наш собственный сервис отчётов (GlitchTip, протокол Sentry). В отчёт могут попасть стек вызовов, версия приложения, модель устройства, версия операционной системы и технические диагностические данные, собранные в момент ошибки.</li>
     <li><strong>Отчёты о сбоях VPN-ядра.</strong> При сбое VPN-ядра приложение отправляет нам отчёт: односторонний хеш ключа подключения, фазу вызова ядра, признак сбоя, версию ядра, время сбоя и, если он перехвачен, текст ошибки ядра.</li>
-    <li><strong>Счётчики сервиса.</strong> Не чаще одного интервала синхронизации приложение отправляет сводные счётчики: сколько учётных записей каталога есть на устройстве, сколько из них подключались с прошлого отчёта, сколько проверок DNS, IPv6 и объёма не прошли, сколько адресов сервиса ответили правильно или вернули страницу блокировки, а также номер источника конфигурации. Это только счётчики и признаки: адресов, ссылок и данных о посещениях в них нет.</li>
+    <li><strong>Счётчики сервиса.</strong> Не чаще одного интервала синхронизации приложение отправляет сводные счётчики: сколько учётных записей каталога есть на устройстве, сколько из них подключались с прошлого отчёта, сколько проверок DNS, IPv6 и объёма не прошли, сколько адресов сервиса ответили правильно или вернули страницу с ошибкой, а также номер источника конфигурации. Это только счётчики и признаки: адресов, ссылок и данных о посещениях в них нет.</li>
   </ul>
-  <p>Диагностика нужна, чтобы находить и исправлять дефекты, поддерживать доступность сервиса в сетях с ограничениями и повышать надёжность. Для рекламы эти отчёты не используются.</p>
+  <p>Диагностика нужна, чтобы находить и исправлять дефекты, поддерживать доступность сервиса в разных сетевых условиях и повышать надёжность. Для рекламы эти отчёты не используются.</p>
 
   <h3>3.5 Реклама</h3>
   <p>Пользователи без Premium могут посмотреть необязательную рекламу с вознаграждением, чтобы продлить время VPN; кроме того, приложение показывает баннер. Рекламу предоставляет <strong>Yandex Mobile Ads</strong>. Чтобы загрузить и измерить рекламу и предотвратить мошенничество, рекламный SDK может обрабатывать IP-адрес, идентификаторы устройства, сведения о рекламном запросе и взаимодействии с рекламой, а также диагностические данные. Приложение не запрашивает рекламный идентификатор Google. Идентификаторы рекламных блоков приходят с нашего сервера. Когда вы досматриваете рекламу с вознаграждением, провайдер возвращает сигнал о награде, мы его проверяем и записываем для установки, чтобы время зачислилось один раз. Если вы не хотите персонализированную рекламу, воспользуйтесь настройками рекламы на устройстве или у рекламного провайдера; приложением можно пользоваться и без просмотра рекламы за вознаграждение.</p>
@@ -307,7 +307,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
   <p>FlipVPN не запрашивает точную или приблизительную геолокацию, контакты, камеру, микрофон, SMS, журнал вызовов, календарь, данные о здоровье и фотографии. Страна сервера берётся из его конфигурации, а не из местоположения устройства.</p>
 
   <h3>3.9 Данные на устройстве</h3>
-  <p>Приложение хранит настройки, кеш каталога, скачанные профили подключения, свои источники, непринятые квитанции о наградах и ограниченную локальную историю диагностики. Чувствительные сохранённые значения шифруются ключом, производным от сертификата подписи приложения. Профиль подключения приходится расшифровывать в памяти, пока работает туннель.</p>
+  <p>Приложение хранит настройки, кеш каталога, скачанные профили подключения, свои источники, непринятые квитанции о наградах и небольшую локальную историю диагностики. Чувствительные сохранённые значения шифруются ключом, производным от сертификата подписи приложения. Профиль подключения приходится расшифровывать в памяти, пока работает туннель.</p>
 
   <h3>3.10 Этот сайт</h3>
   <p>Эта страница — статический документ. Она не ставит cookie, не запускает аналитические и рекламные скрипты и не загружает сторонние шрифты и изображения. Веб-сервер и его хостинг- или CDN-провайдеры могут обрабатывать метаданные запроса — IP-адрес, запрошенный путь, время, user agent — чтобы отдать страницу и защитить сервер. Если вы пишете на почту поддержки, сообщение обрабатывают ваш и наш почтовые провайдеры.</p>
@@ -315,7 +315,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
   <h2>4. Зачем и на каком основании мы обрабатываем данные</h2>
   <ul>
     <li><strong>Чтобы предоставлять сервис</strong> — создавать и вести аккаунт установки, авторизовывать запросы, поднимать туннель, считать время доступа, зачислять награды. Основание: исполнение наших условий с вами.</li>
-    <li><strong>Чтобы сервис был безопасным и надёжным</strong> — ограничения частоты запросов, защита от злоупотреблений и мошенничества, диагностика, отчёты о сбоях, счётчики. Основание: наш законный интерес в работающем и защищённом сервисе.</li>
+    <li><strong>Чтобы сервис был безопасным и надёжным</strong> — лимиты частоты запросов, защита от злоупотреблений и мошенничества, диагностика, отчёты о сбоях, счётчики. Основание: наш законный интерес в работающем и защищённом сервисе.</li>
     <li><strong>Чтобы показывать рекламу</strong> — только когда вы сами выбираете рекламу за вознаграждение или когда показывается баннер. Основание: ваше согласие, если этого требует закон, иначе наш законный интерес в финансировании бесплатного доступа.</li>
     <li><strong>Чтобы соблюдать закон</strong> — отвечать на законные требования и вести записи, когда это обязательно.</li>
   </ul>
@@ -350,7 +350,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
   </ul>
 
   <h2>7. Безопасность</h2>
-  <p>Запросы к сервису идут по HTTPS; запросы подписываются ключом сборки, чтобы сервер отличал неизменённую сборку FlipVPN от изменённой; чувствительные сохранённые значения на устройстве шифруются ключом, производным от сертификата подписи приложения; доступ к серверу ограничен тем, что нужно сервису. Ни один способ передачи и хранения не даёт полной гарантии безопасности, и мы не можем обещать абсолютную защиту.</p>
+  <p>Запросы к сервису идут по HTTPS; запросы подписываются ключом сборки, чтобы сервер отличал неизменённую сборку FlipVPN от изменённой; чувствительные сохранённые значения на устройстве шифруются ключом, производным от сертификата подписи приложения; доступ к серверу есть только в объёме, который нужен сервису. Ни один способ передачи и хранения не даёт полной гарантии безопасности, и мы не можем обещать абсолютную защиту.</p>
 
   <h2>8. Ваши возможности и права</h2>
   <p>Вы можете:</p>
@@ -389,6 +389,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
   <p>FlipVPN · Privacy policy · Version 1.1 · Effective 15 December 2026</p>
   <p><a href="index.html">Home</a> · <a href="terms.html">Terms of use</a> · <a href="delete-data.html">Delete your data</a></p>
   <p>Operator: individual entrepreneur Moseevskiy Egor Alekseevich, INN 310259662528, Russia · <a href="mailto:notifications.ru.com@gmail.com">notifications.ru.com@gmail.com</a></p>
+  <p>PlaVER</p>
 </footer>
 </body>
 </html>

@@ -49,11 +49,17 @@ allows only the local stylesheet and images. The operator is individual entrepre
 INN 310259662528; the operator's name, INN and support e-mail are on `bank/contacts.html`. The settlement account, bank,
 BIK and correspondent account are deliberately not published on the site and are provided to the bank with the application. The prices are 249 ₽ for 1 month, 1 199 ₽ for
 6 months and 1 990 ₽ for 12 months, one-off payment without auto-renewal; payment on the website or in the app
-redirects to the payment system page. The bank set intentionally does not repeat the landing benefit line
-«До 5 устройств · обход белых списков · без аккаунта»; `check.py` rejects those claims in the bank pages. The app `terms.html` is version 1.1 and references this set for paid
+redirects to the payment system page. One payment is limited to 10 000 ₽; every current plan is below this limit. The bank set
+lists the prices and payment terms without the earlier per-plan feature line. The app `terms.html` is version 1.1 and references this set for paid
 subscriptions and payment data. The operator details are aligned across `privacy.html`, `terms.html` and
 `delete-data.html` as well: all three are version 1.1, effective 15 December 2026. `check.py` validates all bank
-pages, their links, prices, dates and operator details.
+pages, their links, prices, dates, operator details, verification word and payment limit.
+
+The bank-review version keeps the public copy free of the wording the bank asked to remove. The landing and both
+legal sets use neutral connection wording; screenshots that showed the app's old mode labels were relabelled to
+«Автоматически» or removed. `check.py` rejects the old wording. The landing has a persistent footer with four
+document buttons and the temporary `PlaVER` verification word; the same word is in the legal and bank page footers.
+Remove `PlaVER` after the bank registers the cashier and update `check.py`. The site has no balance top-up.
 
 ## What Google Play requires
 

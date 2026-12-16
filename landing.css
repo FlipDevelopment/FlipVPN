@@ -131,6 +131,37 @@ ul, ol { list-style: none; }
 
 .site-nav a:hover { color: var(--on-surface); }
 
+.site-footer {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  min-height: 44px;
+  padding: 7px 20px;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  background: rgba(11, 13, 20, 0.9);
+  border-top: 1px solid var(--outline-variant);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+body.light-theme .site-footer { background: rgba(236, 237, 245, 0.9); }
+
+.footer-docs { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 14px; }
+
+.footer-docs a { padding: 4px 11px; border: 1px solid var(--outline-variant); border-radius: 999px; color: var(--on-surface-variant); background: var(--surface); font-size: 11px; transition: color 0.2s, border-color 0.2s; }
+
+.footer-docs a:hover { color: var(--primary); border-color: var(--primary); }
+
+.footer-short { display: none; }
+
+.footer-code { padding-left: 14px; border-left: 1px solid var(--outline-variant); color: var(--on-surface-variant); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; }
+
 .theme-toggle {
   width: 36px;
   height: 36px;
@@ -194,7 +225,7 @@ body.light-theme .theme-icon-moon { display: block; }
 .deck-hud {
   position: fixed;
   left: clamp(16px, 4vw, 56px);
-  bottom: 26px;
+  bottom: 66px;
   z-index: 30;
   display: flex;
   align-items: center;
@@ -703,6 +734,19 @@ body.light-theme .price-card-featured { background: #E2DDFF; }
   #download .section-intro { display: none; }
   #download .legal-block { margin-top: 8px; padding-top: 8px; }
   #download .legal-block h3 { margin-bottom: 0; }
-  .deck-hud { bottom: 14px; }
+  .deck-hud { bottom: 58px; }
+  .site-footer { gap: 4px 10px; padding: 6px 10px; font-size: 11px; }
+  .footer-docs { gap: 4px 8px; }
+  .footer-long { display: none; }
+  .footer-short { display: inline; }
+  .footer-docs a { padding: 3px 9px; }
+  .footer-code { padding-left: 8px; }
   .scroll-hint { display: none; }
+}
+
+@media (max-width: 420px) {
+  .site-footer { gap: 4px 6px; padding: 5px 8px; font-size: 10px; }
+  .footer-docs { gap: 4px 4px; }
+  .footer-docs a { padding: 2px 6px; }
+  .footer-code { padding-left: 0; border-left: 0; font-size: 10px; letter-spacing: 0.06em; }
 }
