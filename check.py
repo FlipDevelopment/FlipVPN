@@ -91,7 +91,7 @@ BANK_PAGES = {
         "links": ["privacy.html", "terms.html", "prices.html", "contacts.html", "../index.html"],
         "required": [
             "249 ₽", "1 199 ₽", "1 990 ₽", "310259662528",
-            "платёжной системы", "payment system", "10 000 ₽", "PlaVER",
+            "платёжной системы", "payment system", "10 000 ₽", "PlaVER, пейпинг",
         ],
     },
     "bank/privacy.html": {
@@ -117,7 +117,7 @@ BANK_PAGES = {
             "Contact",
         ],
         "links": ["index.html", "terms.html", "prices.html", "contacts.html", "../index.html", "../privacy.html"],
-        "required": ["платёжной системы", "payment system", "310259662528", "notifications.ru.com@gmail.com", "PlaVER"],
+        "required": ["платёжной системы", "payment system", "310259662528", "notifications.ru.com@gmail.com", "PlaVER, пейпинг"],
     },
     "bank/terms.html": {
         "title": "Пользовательское соглашение / User agreement · FlipVPN",
@@ -150,20 +150,20 @@ BANK_PAGES = {
             "Contact",
         ],
         "links": ["index.html", "privacy.html", "prices.html", "contacts.html", "../index.html", "../privacy.html"],
-        "required": ["249 ₽", "1 199 ₽", "1 990 ₽", "платёжной системы", "payment system", "310259662528", "10 000 ₽", "PlaVER"],
+        "required": ["249 ₽", "1 199 ₽", "1 990 ₽", "платёжной системы", "payment system", "310259662528", "10 000 ₽", "PlaVER, пейпинг"],
     },
     "bank/prices.html": {
         "title": "Цены и тарифы / Prices and tariffs · FlipVPN",
         "sections": ["Тарифы", "Оформление", "Что входит", "Оплата", "Возврат", "Tariffs", "Checkout", "What is included", "Payment", "Refunds"],
         "links": ["index.html", "privacy.html", "terms.html", "contacts.html", "../index.html"],
-        "required": ["249 ₽", "1 199 ₽", "1 990 ₽", "платёжной системы", "payment system", "310259662528", "10 000 ₽", "PlaVER", "../index.html?plan=1m#pricing", "../index.html?plan=6m#pricing", "../index.html?plan=12m#pricing"],
+        "required": ["249 ₽", "1 199 ₽", "1 990 ₽", "платёжной системы", "payment system", "310259662528", "10 000 ₽", "PlaVER, пейпинг", "../index.html?plan=1m#pricing", "../index.html?plan=6m#pricing", "../index.html?plan=12m#pricing"],
     },
     "bank/contacts.html": {
         "title": "Контакты поддержки / Support contacts · FlipVPN",
         "sections": ["Поддержка", "Реквизиты", "Документы", "Support", "Requisites", "Documents"],
         "links": ["index.html", "privacy.html", "terms.html", "prices.html", "../index.html"],
         "required": [
-            "310259662528", "notifications.ru.com@gmail.com", "PlaVER",
+            "310259662528", "notifications.ru.com@gmail.com", "PlaVER, пейпинг",
         ],
     },
 }
@@ -335,7 +335,7 @@ def check_legal(name: str, rules: dict) -> list[str]:
         problems.append(f"{name}: package name is missing")
     if "FlipVPN" not in text:
         problems.append(f"{name}: product name is missing")
-    if "PlaVER" not in text:
+    if "PlaVER, пейпинг" not in text:
         problems.append(f"{name}: verification code is missing")
 
     radios = re.findall(r'<input[^>]*type="radio"[^>]*id="(lang-[a-z]{2})"[^>]*>', text)
@@ -534,7 +534,7 @@ def check_landing() -> list[str]:
         'script-src \'self\'', "notifications.ru.com@gmail.com",
         'https://play.google.com/store/apps/details?id=ru.flipdev.flipvpn',
         'data-screen="devicesRouter"', 'data-screen="tvConnected"', 'iPhone и iPad · App Store', 'Скоро в App Store', 'Как установить:',
-        'PlaVER', '10 000 ₽', 'class="site-footer"',
+        'PlaVER, пейпинг', '10 000 ₽', 'class="site-footer"',
         'id="purchase-dialog"', 'id="purchase-form"', 'type="email"', 'name="email"', 'required',
         'id="purchase-status"', 'Оплата пока недоступна', 'class="btn btn-primary price-buy"',
     ]

@@ -58,8 +58,8 @@ pages, their links, prices, dates, operator details, verification word and payme
 The bank-review version keeps the public copy free of the wording the bank asked to remove. The landing and both
 legal sets use neutral connection wording; screenshots that showed the app's old mode labels were relabelled to
 «Автоматически» or removed. `check.py` rejects the old wording. The landing has a persistent footer with four
-document buttons and the temporary `PlaVER` verification word; the same word is in the legal and bank page footers.
-Remove `PlaVER` after the bank registers the cashier and update `check.py`. The site has no balance top-up.
+document buttons and the temporary `PlaVER, пейпинг` verification phrase; the same phrase is in the legal and bank page footers.
+Remove `PlaVER, пейпинг` after the bank registers the cashier and update `check.py`. The site has no balance top-up.
 
 The purchase path starts at the three tariff cards: each has a `Купить` button that opens the checkout dialog with
 the chosen tariff, its concrete price, a required e-mail field and `Оплатить`. `bank/prices.html` deep-links to the
